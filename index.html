@@ -74,14 +74,12 @@ select{max-width:52vw}
   <p><b>Overview:</b> drag to rotate, pinch or scroll to zoom, tap a floor to step in. On a keyboard, arrow keys move the camera over the rooms and + / − zoom.</p>
   <p><b>Walk / Follow:</b> joystick or W A S D to move, drag to look. Follow shows a person from behind, like a game.</p>
   <p><b>Sun &amp; time:</b> real sun for Petah Tikva by hour and month.</p>
-  <small>14th floor, Petah Tikva. Layout follows the developer's plan; sizes are scaled from it. Finishes and the outside view are illustrative. Person model: Mixamo, via the three.js examples.</small>
+  <small>14th floor, Petah Tikva. Layout follows the developer's plan; sizes are scaled from it. Finishes and the outside view are illustrative.</small>
   <button id="hClose">Start</button>
 </div>
 <div id="joy"><div id="knob"></div></div>
 <div id="cross"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script>window.ASSET={person:"person.glb",moves:"moves.glb"};</script>
 <script>
 {
 const S=0.0152, CX=900, CY=830, H=2.7, FLOOR_Y=-43, TH=21.5*Math.PI/180, C=Math.cos(TH), SN=Math.sin(TH);
@@ -531,7 +529,7 @@ plantReal(null,1288,882,1.25,'tall');
 [[1120,920],[1260,920],[1120,1050],[1260,1050]].forEach(p=>downlight(...p));
 // Dining
 tableReal(null,915,718,1030,788,'+v');
-[935,972,1010].forEach(x=>{diningChair(null,x,712,'+v');diningChair(null,x,794,'-v')});
+[935,972,1010].forEach(x=>{diningChair(null,x,720,'+v');diningChair(null,x,794,'-v')});
 {const g=at(null,972,753);vase(g,0,0.75,0,0.3,FM2.ceram);vase(g,0.22,0.75,0.05,0.16,FM2.ceramD);books(g,-0.3,0.75,0,2,0.3,true)}
 linear(925,1020,753,0.85);
 art(null,840,700,1070,700,1,IN,70,195,1.3,1.0,1,['#ece3d3','#c47c55','#2f4a5a','#d8b46a']);
@@ -705,14 +703,7 @@ function makePerson(){
 }
 const person=makePerson();scene.add(person.g);
 let realP=null,mixer=null;const acts={};
-try{if(THREE.GLTFLoader){const L=new THREE.GLTFLoader();L.load(ASSET.person,gp=>{L.load(ASSET.moves,gm=>{
-  const model=gp.scene;model.updateMatrixWorld(true);let top=null,foot=1e9;const v3=new THREE.Vector3();model.traverse(o=>{if(o.isBone){o.getWorldPosition(v3);if(/HeadTop_End/.test(o.name))top=v3.y;if(/Toe|Foot/.test(o.name))foot=Math.min(foot,v3.y)}});if(top===null){const bb=new THREE.Box3().setFromObject(model);top=bb.max.y;foot=bb.min.y}if(foot>top)foot=0;const hh=(top-foot)*1.04,sc=1.68/hh;model.scale.multiplyScalar(sc);model.position.y-=foot*sc-0.02;console.log('PERSON',top,foot,sc);
-  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.isMeshStandardMaterial)envMats.add(m)})}});
-  mixer=new THREE.AnimationMixer(model);
-  gm.animations.forEach(c=>{if(c.name==='Idle'||c.name==='Walk'){const cc=c.clone();cc.tracks=cc.tracks.filter(t=>!/\.position$/.test(t.name)&&!/\.scale$/.test(t.name)&&!/Hips\.quaternion$/.test(t.name));acts[c.name]=mixer.clipAction(cc);acts[c.name].play()}});
-  if(acts.Walk)acts.Walk.setEffectiveWeight(0);
-  const wrap=new THREE.Group();wrap.add(model);person.g.remove(person.body);person.g.add(wrap);realP=wrap;updateEnv();
- })},undefined,e=>console.warn('person model',e))}}catch(e){console.warn(e)}
+
 
 // ---------- sun, season, time ----------
 const LAT=32.09*Math.PI/180,LON=34.89;
