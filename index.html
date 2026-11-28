@@ -472,12 +472,13 @@ function officeChair(f,u,v,fc,m=mat.navy){const g=at(f,u,v,fc);blob(f,u-18,v-18,
   for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const leg=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.03,0.04),FM2.blk);leg.position.set(Math.cos(a)*0.15,0.06,Math.sin(a)*0.15);leg.rotation.y=-a;leg.castShadow=true;g.add(leg);lcy(g,Math.cos(a)*0.29,0,Math.sin(a)*0.29,0.025,0.05,FM2.blk)}
   lcy(g,0,0.06,0,0.025,0.36,mat.steel);lb(g,0,0.42,0.02,0.48,0.08,0.46,m,0.035);const b=lb(g,0,0.56,-0.22,0.44,0.5,0.06,m,0.03);b.rotation.x=0.12;lb(g,0,0.48,-0.21,0.05,0.12,0.03,FM2.blk);return g}
 function diningChair(f,u,v,fc,seat=mat.fabric){const g=at(f,u,v,fc);blob(f,u-14,v-14,u+14,v+14,0.18,0);const s=0.42;
-  [[-1,1],[1,1]].forEach(([a,b])=>{const l=lcy(g,a*0.18,0,b*0.17,0.016,0.44,FM2.oakV,0.012);l.rotation.z=a*0.05});
-  [[-1,-1],[1,-1]].forEach(([a])=>{const l=lcy(g,a*0.18,0,-0.18,0.016,0.86,FM2.oakV,0.013);l.rotation.x=-0.06});
-  lb(g,0,0.43,0.01,s,0.06,s,seat,0.025);lb(g,0,0.68,-0.2,0.4,0.16,0.025,FM2.oakV,0.008);return g}
+  [[-1,1],[1,1]].forEach(([a,b])=>lb(g,a*0.18,0,0.18,0.032,0.43,0.032,FM2.oakV,0.004));
+  [[-1,-1],[1,-1]].forEach(([a])=>lb(g,a*0.18,0,-0.18,0.032,0.88,0.032,FM2.oakV,0.004));
+  lb(g,0,0.2,0,0.33,0.025,0.02,FM2.oakV);lb(g,-0.18,0.2,0,0.02,0.025,0.33,FM2.oakV);lb(g,0.18,0.2,0,0.02,0.025,0.33,FM2.oakV);
+  lb(g,0,0.39,0,s,0.04,s,FM2.oakV,0.006);lb(g,0,0.43,0.01,s-0.02,0.05,s-0.03,seat,0.022);lb(g,0,0.62,-0.18,0.38,0.06,0.022,FM2.oakV,0.006);lb(g,0,0.78,-0.18,0.38,0.09,0.022,FM2.oakV,0.008);return g}
 function barStool(f,u,v){const g=at(f,u,v);blob(f,u-13,v-13,u+13,v+13,0.18,0);
-  [[1,1],[-1,1],[1,-1],[-1,-1]].forEach(([a,b])=>{const l=lcy(g,a*0.13,0,b*0.13,0.014,0.66,FM2.oakV,0.012);l.rotation.set(-b*0.07,0,a*0.07)});
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.008,6,24),FM2.blk);ring.rotation.x=Math.PI/2;ring.position.y=0.26;g.add(ring);
+  [[1,1],[-1,1],[1,-1],[-1,-1]].forEach(([a,b])=>lcy(g,a*0.11,0,b*0.11,0.016,0.64,FM2.oakV,0.018));
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(0.155,0.009,8,32),FM2.blk);ring.rotation.x=Math.PI/2;ring.position.y=0.26;g.add(ring);
   lcy(g,0,0.64,0,0.18,0.03,FM2.oakV);lcy(g,0,0.67,0,0.17,0.035,mat.fabric,0.175);return g}
 function tableReal(f,u1,v1,u2,v2,fc,topM=FM2.oakV,h=0.75){const {g,w,d}=fit(f,u1,v1,u2,v2,fc);blob(f,u1,v1,u2,v2,0.2,6);
   lb(g,0,h-0.035,0,w,0.035,d,topM,0.008);lb(g,0,h-0.11,0,w-0.16,0.075,d-0.16,topM);
