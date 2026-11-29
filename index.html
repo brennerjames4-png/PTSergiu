@@ -273,7 +273,7 @@ floorPoly([[655,1090],[1290,1090],[1290,1325],[655,1325]],mat.deck,-0.03,false);
 // finish overlays (no extra ceiling)
 const ov=(pts,m)=>floorPoly(pts,m,0.003,false);
 ov(rectP(null,790,350,985,628),mat.oak);ov(rectP(null,985,350,1190,630),mat.oak);
-ov(rectP(null,540,350,710,470),mat.bathF);ov(rectP(null,710,350,790,470),mat.bathF);ov([[600,470],[790,470],[790,618],[580,618]],mat.bathF);ov(rectP(null,1190,350,1305,630),mat.bathF);
+ov(rectP(null,540,350,710,470),mat.bathF);ov(rectP(null,710,350,790,470),mat.bathF);ov([[600,470],[790,470],[790,618],[580,618]],mat.bathF);ov(rectP(null,1190,350,1305,605),mat.bathF);ov(rectP(null,1190,605,1305,751),mat.oak);ov(rectP(null,1061,628,1190,751),mat.oak);
 floorPoly(rectP(FB,0,0,145,200),mat.bathF,0.003,false);
 
 // building below + slab
@@ -298,11 +298,12 @@ wall(null,790,350,790,628,[]);
 // bedrooms 2/3
 wall(null,790,628,985,628,[[128,183,'door',{s:-1,h:'b'}]]);
 wall(null,985,350,985,628,[]);
-wall(null,985,630,1305,630,[[6,61,'door',{s:-1,h:'a'}]]);
-wall(null,1190,350,1190,630,[[16,70,'door',{s:-1,h:'a'}]]);
-// divider wall (revised plan): solid along the hall, partial along the living room, ~1.75 m opening by the windows
-wall(null,1070,630,1070,835,[]);
-wall(null,1070,835,1178,835,[]);
+wall(null,985,630,1061,630,[[6,61,'door',{s:-1,h:'a'}]]);
+wall(null,1190,350,1190,654,[[16,70,'door',{s:-1,h:'a'}]]);
+wall(null,1190,605,1305,605,[]);
+// new wall (revised plan) between the master suite and the living room, with a short return at the hall end
+wall(null,1069,751,1305,751,[]);
+wall(null,1069,710,1069,751,[]);
 // bedroom 4
 // dining partition, utility, kitchen wall
 wall(null,840,700,1070,700,[],IN);
@@ -346,7 +347,7 @@ panel(null,840,700,1070,700,1,IN,0,230,0.081,H-0.08,mat.greige);     // dining w
 const tl=(f,x1,y1,x2,y2,s,t,a,b,h=2.4,m=mat.tileW,T0=T.wallTile,sz=[0.6,1.2])=>{const mm=m.clone();const sg=seg(f,x1,y1,x2,y2);a=a??0;b=b??sg.L;mm.map=rep(T0,(b-a)*S/sz[0],h/sz[1]);slab(sg,a,b,s*(t/2+0.6),0.012,0,h,mm,false)};
 tl(null,mamTR[0],mamTR[1],710,470,-1,IN);tl(null,600,470,580,618,-1,IN);tl(null,790,350,790,628,1,IN,120,265);
 tl(null,mamTR[0],mamTR[1],710,470,1,IN,10,100);
-tl(null,1305,350,1305,630,1,EX,8,272);tl(null,1190,350,1190,630,-1,IN,74,280);tl(null,1190,630,1305,630,-1,IN,0,115);
+tl(null,1305,350,1305,605,1,EX,8,250);tl(null,1190,350,1190,605,-1,IN,74,255);tl(null,1190,605,1305,605,-1,IN,0,115);
 tl(FB,0,0,0,200,-1,EX,0,200,2.4,mat.tileW,T.zellige,[0.8,0.8]);tl(FB,0,0,145,0,1,EX,0,140);
 {const sg=seg(null,680,893,680,1088);const mm=mat.tileW.clone();mm.map=rep(T.splash,122*S/0.6,0.55/0.6);slab(sg,50,172,-(IN/2+0.6),0.012,0.92,0.55,mm,false)}
 
@@ -501,22 +502,22 @@ flush(887,480);plantReal(null,965,600,0.7,'bush');
 // New master bedroom (former bedroom 3)
 bedReal(null,990,415,1118,530,'-u',mat.duvet,mat.terra);
 nightstand(null,990,386,1016,412,'+u');nightstand(null,990,533,1016,559,'+u');tableLamp(null,1001,398,0.545);tableLamp(null,1001,546,0.545);
-wardrobe(null,1065,588,1185,626,'-v',mat.walnut);
+wardrobe(null,1082,712,1186,748,'-v',mat.walnut);wardrobe(null,1196,712,1294,748,'-v',mat.walnut);
 box(null,1060,425,1160,520,0.002,0.008,M(0xffffff,{map:T.rug2}),false,false);
 art(null,985,350,985,628,-1,IN,72,172,1.3,0.6,0,['#efe6d8','#c87f5e','#e0b35a','#7c8f6e']);
 plantReal(null,1170,375,1.0,'tall');
 flush(1087,480);
 // Master bathroom (en-suite and dressing merged): toilet, basin, walk-in shower
-toilet(null,1262,358,1295,412,'-v');vanity(null,1259,440,1296,500,'+u');bathMat(null,1215,525,1265,545);
-box(null,1194,550,1296,626,0,0.035,mat.white,true);box(null,1240,584,1250,592,0.036,0.002,mat.steel,false,false);
-{const sg=seg(null,1194,550,1301,550);slab(sg,0,70,0,0.01,0.035,1.95,mat.glass,false,true);slab(sg,0,70,0,0.02,1.98,0.02,mat.steel,false)}
-{const g=at(null,1250,600);lcy(g,0,2.3,0.0,0.012,0.4,mat.steel);lcy(g,0,2.28,0,0.13,0.015,mat.steel);lb(g,0.3,1.0,0.17,0.04,0.12,0.03,mat.steel)}
-towelRail(null,1190,350,1190,630,-1,IN,110,160);
-downlight(1240,430);downlight(1250,590);
+toilet(null,1262,358,1295,412,'-v');vanity(null,1259,440,1296,500,'+u');bathMat(null,1225,515,1275,540);
+box(null,1209,548,1296,601,0,0.035,mat.white,true);box(null,1248,571,1258,579,0.036,0.002,mat.steel,false,false);
+{const sg=seg(null,1209,548,1209,601);slab(sg,0,53,0,0.01,0.035,1.95,mat.glass,false,true);slab(sg,0,53,0,0.02,1.98,0.02,mat.steel,false)}
+{const g=at(null,1252,590);lcy(g,0,2.3,0.0,0.012,0.4,mat.steel);lcy(g,0,2.28,0,0.13,0.015,mat.steel);lb(g,0.3,1.0,0.17,0.04,0.12,0.03,mat.steel)}
+towelRail(null,1190,350,1190,605,-1,IN,110,160);
+downlight(1240,430);downlight(1252,575);
 // Living
 // Living
-tvUnit(null,1078,840,1176,866,'+v');
-tv(null,1070,835,1178,835,1,IN,54,1.25,1.05);
+tvUnit(null,1100,755,1270,781,'+v');
+tv(null,1069,751,1305,751,1,IN,116,1.45,1.05);
 [[1150,690],[1250,690],[1150,790],[1250,790]].forEach(p=>downlight(...p));
 box(null,1112,905,1293,1083,0.001,0.012,M(0xffffff,{map:T.rug}),false,false);
 sofaPiece(null,1110,1018,1235,1082,'-v','R',2);sofaPiece(null,1235,955,1295,1082,'-u','L',2);
@@ -642,8 +643,8 @@ const rooms=[
  R('Storage room','מחסן',rectP(FS,0,0,128,200),P(FS,64,130),P(FS,64,30)),
  R('Building lobby','לובי',[mamBL,mamBR,[612,712],[568,869.8],masTL,stTR,stTL],[470,730],[595,820]),
  R('Bedroom 2','חדר שינה 2',rect(790,350,985,628),[900,570],[830,420]),
- R('Master bedroom','חדר שינה הורים',rect(985,350,1190,630),[1160,560],[1020,460]),
- R('Master bathroom','חדר רחצה הורים',rect(1190,350,1305,630),[1225,410],[1270,560]),
+ R('Master bedroom','חדר שינה הורים',[[985,350],[1190,350],[1190,605],[1305,605],[1305,751],[1069,751],[1069,630],[985,630]],[1150,680],[1020,470]),
+ R('Master bathroom','חדר רחצה הורים',rect(1190,350,1305,605),[1225,410],[1265,575]),
  R('Laundry room','חדר כביסה',rect(540,350,710,470),[565,415],[690,430]),
  R('Laundry vestibule','',rect(710,350,790,470),[750,440],[750,370]),
  R('Family bathroom','חדר רחצה',[[600,470],[790,470],[790,618],[580,618]],[720,575],[640,520]),
