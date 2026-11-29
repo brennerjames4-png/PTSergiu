@@ -273,7 +273,7 @@ floorPoly([[655,1090],[1290,1090],[1290,1325],[655,1325]],mat.deck,-0.03,false);
 // finish overlays (no extra ceiling)
 const ov=(pts,m)=>floorPoly(pts,m,0.003,false);
 ov(rectP(null,790,350,985,628),mat.oak);ov(rectP(null,985,350,1190,630),mat.oak);
-ov(rectP(null,540,350,710,470),mat.bathF);ov(rectP(null,710,350,790,470),mat.bathF);ov([[600,470],[790,470],[790,618],[580,618]],mat.bathF);ov(rectP(null,1190,350,1305,605),mat.bathF);ov(rectP(null,1190,605,1305,751),mat.oak);ov(rectP(null,1061,628,1190,751),mat.oak);
+ov(rectP(null,540,350,710,470),mat.bathF);ov(rectP(null,710,350,790,470),mat.bathF);ov([[600,470],[790,470],[790,618],[580,618]],mat.bathF);ov(rectP(null,1190,350,1305,605),mat.bathF);ov(rectP(null,1190,605,1305,751),mat.oak);ov(rectP(null,1069,628,1190,751),mat.oak);
 floorPoly(rectP(FB,0,0,145,200),mat.bathF,0.003,false);
 
 // building below + slab
@@ -298,12 +298,12 @@ wall(null,790,350,790,628,[]);
 // bedrooms 2/3
 wall(null,790,628,985,628,[[128,183,'door',{s:-1,h:'b'}]]);
 wall(null,985,350,985,628,[]);
-wall(null,985,630,1061,630,[[6,61,'door',{s:-1,h:'a'}]]);
-wall(null,1190,350,1190,654,[[16,70,'door',{s:-1,h:'a'}]]);
+wall(null,985,630,1069,630,[[6,61,'door',{s:-1,h:'a'}]]);
+wall(null,1190,350,1190,605,[[16,70,'door',{s:-1,h:'a'}]]);
 wall(null,1190,605,1305,605,[]);
 // new wall (revised plan) between the master suite and the living room, with a short return at the hall end
 wall(null,1069,751,1305,751,[]);
-wall(null,1069,710,1069,751,[]);
+wall(null,1069,630,1069,751,[]);
 // bedroom 4
 // dining partition, utility, kitchen wall
 wall(null,840,700,1070,700,[],IN);
@@ -498,14 +498,13 @@ deskReal(null,945,380,983,470,'-u');officeChair(null,922,425,'+u',mat.mustard);t
 wardrobe(null,793,580,905,624,'-v',mat.lacq);
 box(null,808,505,852,545,0.002,0.008,M(0xffffff,{map:T.rug2}),false,false);
 art(null,790,350,790,628,-1,IN,40,110,1.2,0.75,2,['#e9e3d6','#a9b9c2','#6f8796','#d98c5f']);
-flush(887,480);plantReal(null,965,600,0.7,'bush');
+flush(887,480);
 // New master bedroom (former bedroom 3)
 bedReal(null,990,415,1118,530,'-u',mat.duvet,mat.terra);
 nightstand(null,990,386,1016,412,'+u');nightstand(null,990,533,1016,559,'+u');tableLamp(null,1001,398,0.545);tableLamp(null,1001,546,0.545);
 wardrobe(null,1082,712,1186,748,'-v',mat.walnut);wardrobe(null,1196,712,1294,748,'-v',mat.walnut);
 box(null,1060,425,1160,520,0.002,0.008,M(0xffffff,{map:T.rug2}),false,false);
 art(null,985,350,985,628,-1,IN,72,172,1.3,0.6,0,['#efe6d8','#c87f5e','#e0b35a','#7c8f6e']);
-plantReal(null,1170,375,1.0,'tall');
 flush(1087,480);
 // Master bathroom (en-suite and dressing merged): toilet, basin, walk-in shower
 toilet(null,1262,358,1295,412,'-v');vanity(null,1259,440,1296,500,'+u');bathMat(null,1225,515,1275,540);
@@ -559,7 +558,7 @@ box(null,663.6,440.5,664.2,441.5,0,2.25,mat.dark,false,false);box(null,663.6,405
 // Utility
 box(null,705,756,752,777,0,0.88,mat.white,true);box(null,705,756,752,777,0.88,0.03,mat.stoneTop);downlight(680,740);
 // Entrance & hall
-plantReal(null,738,800,1.1,'tall');plantReal(null,1080,850,0.8,'bush');
+
 art(null,758,780,593,780,-1,IN,10,90,1.05,1.0,2,['#eee6d8','#c8b79c','#8e7b62','#e0a66d']);
 {const sg=seg(null,612,712,568,869.8);slab(sg,20,70,-(EX/2+0.02/S),0.02,0.8,1.5,mat.mirror,false)}
 [[600,830],[640,880],[650,655],[760,655],[870,655],[980,655],[1040,760],[790,760]].forEach(p=>downlight(...p));
@@ -567,7 +566,7 @@ art(null,758,780,593,780,-1,IN,10,90,1.05,1.0,2,['#eee6d8','#c8b79c','#8e7b62','
 sofaPiece(null,930,1140,1035,1188,'+v','both',3,M(0x9a948a,{bumpMap:T.weave,bumpScale:.004,roughness:1}));
 cyl(null,985,1222,0.36,0.72,0.04,mat.oakSolid);cyl(null,985,1222,0.04,0,0.72,mat.dark);
 diningChair(null,900,1218,'+u',mat.outdoor);diningChair(null,1068,1222,'-u',mat.outdoor);
-plantReal(null,915,1112,1.2,'tall');plantReal(null,1270,1300,1,'bush');plantReal(null,675,1110,0.9,'bush');
+plantReal(null,1270,1300,1,'bush');plantReal(null,675,1110,0.9,'bush');
 [[760,1092],[1180,1092]].forEach(([x,y])=>{const w=W(x,y);const m=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.2,0.08),mat.lamp);m.position.set(w[0],2.1,w[1]+0.16);scene.add(m)});
 // Safe room (mamad)
 wardrobe(FM,10,14,40,168,'+u',mat.lacq);wardrobe(FM,115,12,238,42,'+v',mat.lacq);wardrobe(FM,10,180,110,208,'-v',mat.lacq);
@@ -583,7 +582,7 @@ box(FB,188,300,207,400,0,0.75,mat.walnut,true);
 tv(FB,210,0,210,440,1,EX,350,1.2,1.15);
 art(FB,0,440,0,0,1,EX,65,175,1.4,0.7,0,['#f1ebe0','#9fae92','#c98d6b','#e2c27a']);
 box(FB,100,252,185,285,0.001,0.01,M(0xffffff,{map:T.rug2}),false,false);
-plantReal(FB,195,262,1.05,'tall');flush(130,345,FB,0.25);[[180,40],[180,130]].forEach(p=>downlight(...p,FB));
+flush(130,345,FB,0.25);[[180,40],[180,130]].forEach(p=>downlight(...p,FB));
 // Electricals: air conditioners, smoke detectors, small fittings
 function onWall(f,x1,y1,x2,y2,side,t,d){const sg=seg(f,x1,y1,x2,y2),p=sg.at(d,side*(t/2)),w=W(p[0],p[1]),g=new THREE.Group();g.position.set(w[0],0,w[1]);g.rotation.y=sg.ang+(side>0?0:Math.PI);scene.add(g);return g}
 function acUnit(...a){const g=onWall(...a);lb(g,0,2.2,0.11,0.86,0.3,0.21,M(0xf7f7f5,{roughness:.35}),0.035);lb(g,0,2.23,0.215,0.78,0.022,0.006,M(0x3a3d40));lb(g,0.32,2.44,0.221,0.025,0.01,0.004,mat.lamp);lb(g,-0.2,2.47,0.221,0.3,0.004,0.004,M(0xd6d6d4))}
