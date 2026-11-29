@@ -300,6 +300,9 @@ wall(null,790,628,985,628,[[128,183,'door',{s:-1,h:'b'}]]);
 wall(null,985,350,985,628,[]);
 wall(null,985,630,1305,630,[[6,61,'door',{s:-1,h:'a'}]]);
 wall(null,1190,350,1190,630,[[16,70,'door',{s:-1,h:'a'}]]);
+// divider wall (revised plan): solid along the hall, partial along the living room, ~1.75 m opening by the windows
+wall(null,1070,630,1070,835,[]);
+wall(null,1070,835,1178,835,[]);
 // bedroom 4
 // dining partition, utility, kitchen wall
 wall(null,840,700,1070,700,[],IN);
@@ -512,8 +515,8 @@ towelRail(null,1190,350,1190,630,-1,IN,110,160);
 downlight(1240,430);downlight(1250,590);
 // Living
 // Living
-tvUnit(null,1125,840,1295,866,'+v');
-{const g=at(null,1210,850,'+v');lb(g,0,0.566,0,0.35,0.012,0.22,mat.blackGloss);lb(g,0,0.578,-0.02,0.05,0.18,0.03,mat.blackGloss);lb(g,0,0.66,0,1.45,0.83,0.035,mat.blackGloss,0.004);lb(g,0,0.672,0.0185,1.42,0.806,0.002,mat.screen)}
+tvUnit(null,1078,840,1176,866,'+v');
+tv(null,1070,835,1178,835,1,IN,54,1.25,1.05);
 [[1150,690],[1250,690],[1150,790],[1250,790]].forEach(p=>downlight(...p));
 box(null,1112,905,1293,1083,0.001,0.012,M(0xffffff,{map:T.rug}),false,false);
 sofaPiece(null,1110,1018,1235,1082,'-v','R',2);sofaPiece(null,1235,955,1295,1082,'-u','L',2);
