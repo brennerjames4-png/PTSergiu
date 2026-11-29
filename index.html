@@ -272,8 +272,8 @@ floorPoly([mamBL,mamBR,[612,712],[568,869.8],masTL,stTR,stTL],mat.stoneF);
 floorPoly([[655,1090],[1290,1090],[1290,1325],[655,1325]],mat.deck,-0.03,false);
 // finish overlays (no extra ceiling)
 const ov=(pts,m)=>floorPoly(pts,m,0.003,false);
-ov(rectP(null,790,350,985,628),mat.oak);ov(rectP(null,985,350,1190,630),mat.oak);ov(rectP(null,1070,630,1305,835),mat.oak);ov(rectP(null,1190,515,1305,630),mat.oak);
-ov(rectP(null,540,350,710,470),mat.bathF);ov(rectP(null,710,350,790,470),mat.bathF);ov([[600,470],[790,470],[790,618],[580,618]],mat.bathF);ov(rectP(null,1190,350,1305,515),mat.bathF);
+ov(rectP(null,790,350,985,628),mat.oak);ov(rectP(null,985,350,1190,630),mat.oak);
+ov(rectP(null,540,350,710,470),mat.bathF);ov(rectP(null,710,350,790,470),mat.bathF);ov([[600,470],[790,470],[790,618],[580,618]],mat.bathF);ov(rectP(null,1190,350,1305,630),mat.bathF);
 floorPoly(rectP(FB,0,0,145,200),mat.bathF,0.003,false);
 
 // building below + slab
@@ -298,12 +298,9 @@ wall(null,790,350,790,628,[]);
 // bedrooms 2/3
 wall(null,790,628,985,628,[[128,183,'door',{s:-1,h:'b'}]]);
 wall(null,985,350,985,628,[]);
-wall(null,985,630,1305,630,[[6,61,'door',{s:-1,h:'a'}],[265,313,'door',{s:1,h:'b'}]]);
-wall(null,1190,350,1190,630,[]);
-wall(null,1190,515,1305,515,[[60,108,'door',{s:1,h:'b'}]]);
+wall(null,985,630,1305,630,[[6,61,'door',{s:-1,h:'a'}]]);
+wall(null,1190,350,1190,630,[[16,70,'door',{s:-1,h:'a'}]]);
 // bedroom 4
-wall(null,1070,630,1070,835,[[6,61,'door',{s:-1,h:'a'}]]);
-wall(null,1070,835,1305,835,[]);
 // dining partition, utility, kitchen wall
 wall(null,840,700,1070,700,[],IN);
 wall(null,612,702,758,702,[[40,95,'door',{s:1,h:'a'}]]);
@@ -338,15 +335,15 @@ wall(null,stTR[0],stTR[1],masTL[0],masTL[1],[],10);
 // ---------- paint, tiles, backsplash ----------
 panel(FB,0,440,0,0,1,EX,25,170,0.081,H-0.08,mat.sage);             // master bed wall
 panel(null,540,350,1305,350,1,EX,250,320,0.081,H-0.08,mat.dusk);    // bedroom 2 bed wall
-panel(null,540,350,1305,350,1,EX,570,645,0.081,H-0.08,mat.clay);    // bedroom 3 bed wall
+panel(null,985,350,985,628,-1,IN,55,190,0.081,H-0.08,mat.clay);    // master bed wall
 panel(null,840,700,1070,700,1,IN,0,230,0.081,H-0.08,mat.greige);     // dining wall
 // TV wall oak slats
-{const sg=seg(null,1070,835,1305,835);for(let d=20;d<220;d+=3.6)slab(sg,d,d+2.2,(IN/2+0.6),0.025,0.08,H-0.1,mat.oakSolid,false)}
+
 // bathroom tiles
 const tl=(f,x1,y1,x2,y2,s,t,a,b,h=2.4,m=mat.tileW,T0=T.wallTile,sz=[0.6,1.2])=>{const mm=m.clone();const sg=seg(f,x1,y1,x2,y2);a=a??0;b=b??sg.L;mm.map=rep(T0,(b-a)*S/sz[0],h/sz[1]);slab(sg,a,b,s*(t/2+0.6),0.012,0,h,mm,false)};
 tl(null,mamTR[0],mamTR[1],710,470,-1,IN);tl(null,600,470,580,618,-1,IN);tl(null,790,350,790,628,1,IN,120,265);
 tl(null,mamTR[0],mamTR[1],710,470,1,IN,10,100);
-tl(null,1305,350,1305,515,1,EX,8,160);tl(null,1190,350,1190,515,-1,IN,0,160);
+tl(null,1305,350,1305,630,1,EX,8,272);tl(null,1190,350,1190,630,-1,IN,74,280);tl(null,1190,630,1305,630,-1,IN,0,115);
 tl(FB,0,0,0,200,-1,EX,0,200,2.4,mat.tileW,T.zellige,[0.8,0.8]);tl(FB,0,0,145,0,1,EX,0,140);
 {const sg=seg(null,680,893,680,1088);const mm=mat.tileW.clone();mm.map=rep(T.splash,122*S/0.6,0.55/0.6);slab(sg,50,172,-(IN/2+0.6),0.012,0.92,0.55,mm,false)}
 
@@ -498,26 +495,26 @@ wardrobe(null,793,580,905,624,'-v',mat.lacq);
 box(null,808,505,852,545,0.002,0.008,M(0xffffff,{map:T.rug2}),false,false);
 art(null,790,350,790,628,-1,IN,40,110,1.2,0.75,2,['#e9e3d6','#a9b9c2','#6f8796','#d98c5f']);
 flush(887,480);plantReal(null,965,600,0.7,'bush');
-// Bedroom 3
-bedReal(null,1117,380,1185,510,'-v',mat.duvet,mat.terra);
-deskReal(null,988,380,1030,470,'+u');officeChair(null,1052,425,'-u',mat.sage);tableLamp(null,1005,395,0.735);
-wardrobe(null,1065,588,1185,626,'-v',mat.lacq);
-box(null,1080,515,1125,555,0.002,0.008,M(0xffffff,{map:T.rug2}),false,false);
-art(null,1190,350,1190,630,1,IN,60,130,1.2,0.75,0,['#efe6d8','#c87f5e','#e0b35a','#7c8f6e']);
+// New master bedroom (former bedroom 3)
+bedReal(null,990,415,1118,530,'-u',mat.duvet,mat.terra);
+nightstand(null,990,386,1016,412,'+u');nightstand(null,990,533,1016,559,'+u');tableLamp(null,1001,398,0.545);tableLamp(null,1001,546,0.545);
+wardrobe(null,1065,588,1185,626,'-v',mat.walnut);
+box(null,1060,425,1160,520,0.002,0.008,M(0xffffff,{map:T.rug2}),false,false);
+art(null,985,350,985,628,-1,IN,72,172,1.3,0.6,0,['#efe6d8','#c87f5e','#e0b35a','#7c8f6e']);
+plantReal(null,1170,375,1.0,'tall');
 flush(1087,480);
-// En-suite + dressing
-toilet(null,1268,357,1300,412,'-v');vanity(null,1194,450,1228,508,'-u');towelRail(null,1305,350,1305,515,1,EX,95,140);bathMat(null,1235,455,1270,500);
-downlight(1240,430);downlight(1250,560);
-wardrobe(null,1194,518,1232,626,'+u',mat.lacq);
-// Bedroom 4
-wardrobe(null,1074,712,1112,830,'+u',mat.lacq);
-deskReal(null,1265,675,1300,765,'-u');officeChair(null,1238,718,'+u',mat.navy);tableLamp(null,1285,692,0.735);
-bedReal(null,1165,768,1300,830,'+u',mat.duvet,mat.sage);
-art(null,1070,835,1305,835,-1,IN,120,190,1.25,0.6,1,['#f3ede3','#8a9e8c','#d3b48c','#3f4a55']);
-flush(1185,720);
+// Master bathroom (en-suite and dressing merged): toilet, basin, walk-in shower
+toilet(null,1262,358,1295,412,'-v');vanity(null,1259,440,1296,500,'+u');bathMat(null,1215,525,1265,545);
+box(null,1194,550,1296,626,0,0.035,mat.white,true);box(null,1240,584,1250,592,0.036,0.002,mat.steel,false,false);
+{const sg=seg(null,1194,550,1301,550);slab(sg,0,70,0,0.01,0.035,1.95,mat.glass,false,true);slab(sg,0,70,0,0.02,1.98,0.02,mat.steel,false)}
+{const g=at(null,1250,600);lcy(g,0,2.3,0.0,0.012,0.4,mat.steel);lcy(g,0,2.28,0,0.13,0.015,mat.steel);lb(g,0.3,1.0,0.17,0.04,0.12,0.03,mat.steel)}
+towelRail(null,1190,350,1190,630,-1,IN,110,160);
+downlight(1240,430);downlight(1250,590);
+// Living
 // Living
 tvUnit(null,1125,840,1295,866,'+v');
-tv(null,1070,835,1305,835,1,IN,140,1.45,1.05);
+{const g=at(null,1210,850,'+v');lb(g,0,0.566,0,0.35,0.012,0.22,mat.blackGloss);lb(g,0,0.578,-0.02,0.05,0.18,0.03,mat.blackGloss);lb(g,0,0.66,0,1.45,0.83,0.035,mat.blackGloss,0.004);lb(g,0,0.672,0.0185,1.42,0.806,0.002,mat.screen)}
+[[1150,690],[1250,690],[1150,790],[1250,790]].forEach(p=>downlight(...p));
 box(null,1112,905,1293,1083,0.001,0.012,M(0xffffff,{map:T.rug}),false,false);
 sofaPiece(null,1110,1018,1235,1082,'-v','R',2);sofaPiece(null,1235,955,1295,1082,'-u','L',2);
 [[1135,1058,mat.mustard,0.2],[1175,1060,mat.sage,-0.1],[1214,1058,mat.terra,0.15]].forEach(([x,y,m,r])=>cushion(at(null,x,y,'-v'),0,0.47,0,0.42,m,r));
@@ -586,10 +583,10 @@ plantReal(FB,195,262,1.05,'tall');flush(130,345,FB,0.25);[[180,40],[180,130]].fo
 // Electricals: air conditioners, smoke detectors, small fittings
 function onWall(f,x1,y1,x2,y2,side,t,d){const sg=seg(f,x1,y1,x2,y2),p=sg.at(d,side*(t/2)),w=W(p[0],p[1]),g=new THREE.Group();g.position.set(w[0],0,w[1]);g.rotation.y=sg.ang+(side>0?0:Math.PI);scene.add(g);return g}
 function acUnit(...a){const g=onWall(...a);lb(g,0,2.2,0.11,0.86,0.3,0.21,M(0xf7f7f5,{roughness:.35}),0.035);lb(g,0,2.23,0.215,0.78,0.022,0.006,M(0x3a3d40));lb(g,0.32,2.44,0.221,0.025,0.01,0.004,mat.lamp);lb(g,-0.2,2.47,0.221,0.3,0.004,0.004,M(0xd6d6d4))}
-acUnit(null,1305,350,1305,1090,1,EX,520);acUnit(null,790,350,790,628,-1,IN,62);acUnit(null,1190,350,1190,630,1,IN,72);acUnit(null,1070,835,1305,835,-1,IN,160);acUnit(FB,210,0,210,440,1,EX,350);acUnit(FM,0,220,0,0,1,20,110);
+acUnit(null,1305,350,1305,1090,1,EX,520);acUnit(null,790,350,790,628,-1,IN,62);acUnit(null,1190,350,1190,630,1,IN,205);acUnit(FB,210,0,210,440,1,EX,350);acUnit(FM,0,220,0,0,1,20,110);
 [[860,662],[1180,960],[900,480],[1090,480],[1185,740],[P(FB,130,330)],[P(FM,125,110)]].forEach(q=>{const pt=q.length===1?q[0]:q,w=W(pt[0],pt[1]);const m=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.06,0.035,24),M(0xf8f8f6,{roughness:.4}));m.position.set(w[0],H-0.018,w[1]);scene.add(m);ceilings.push(m);const l=new THREE.Mesh(new THREE.SphereGeometry(0.004,6,4),M(0x30ff60,{emissive:0x20ff50}));l.position.set(w[0]+0.03,H-0.037,w[1]);scene.add(l);ceilings.push(l)});
 function rollHolder(...a){const g=onWall(...a);lb(g,0,0.68,0.03,0.12,0.012,0.012,mat.steel);const rl=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,0.1,20),M(0xfbfbf9,{roughness:.9}));rl.rotation.z=Math.PI/2;rl.position.set(0,0.62,0.07);g.add(rl)}
-rollHolder(null,mamTR[0],mamTR[1],710,470,1,IN,124);rollHolder(null,1305,350,1305,515,1,EX,78);rollHolder(FB,0,200,145,200,-1,IN,52);
+rollHolder(null,mamTR[0],mamTR[1],710,470,1,IN,124);rollHolder(null,1305,350,1305,515,1,EX,72);rollHolder(FB,0,200,145,200,-1,IN,52);
 {const g=at(null,705,1000);lcy(g,0.06,0.92,0.08,0.055,0.15,FM2.ceramD);for(let i=0;i<4;i++){const u=new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.006,0.3,6),i%2?FM2.oakV:mat.steel);u.position.set(0.06+(i-1.5)*0.012,1.12,0.08);u.rotation.z=(i-1.5)*0.12;g.add(u)}
  lcy(g,-0.02,0.92,0.36,0.03,0.18,M(0xf2efe9,{roughness:.3}))}
 // Storage + lobby
@@ -636,22 +633,20 @@ const skyU={top:{value:new THREE.Color(0x6f9fd0)},hor:{value:new THREE.Color(0xd
 const R=(n,h,poly,sp,lk)=>({n,h,poly,sp,lk});
 const rect=(x1,y1,x2,y2)=>[[x1,y1],[x2,y1],[x2,y2],[x1,y2]];
 const rooms=[
- R('Master bathroom','חדר רחצה הורים',rectP(FB,0,0,145,200),P(FB,100,140),P(FB,30,60)),
- R('Master bedroom','חדר שינה הורים',rectP(FB,0,0,210,440),P(FB,170,330),P(FB,40,345)),
+ R('Bedroom 3 bathroom','חדר רחצה',rectP(FB,0,0,145,200),P(FB,100,140),P(FB,30,60)),
+ R('Bedroom 3','חדר שינה 3',rectP(FB,0,0,210,440),P(FB,170,330),P(FB,40,345)),
  R('Bedroom 1 · safe room','ממ"ד',rectP(FM,0,0,250,220),P(FM,200,150),P(FM,70,80)),
  R('Storage room','מחסן',rectP(FS,0,0,128,200),P(FS,64,130),P(FS,64,30)),
  R('Building lobby','לובי',[mamBL,mamBR,[612,712],[568,869.8],masTL,stTR,stTL],[470,730],[595,820]),
  R('Bedroom 2','חדר שינה 2',rect(790,350,985,628),[900,570],[830,420]),
- R('Bedroom 3','חדר שינה 3',rect(985,350,1190,630),[1080,560],[1150,420]),
- R('En-suite bathroom','חדר רחצה',rect(1190,350,1305,515),[1255,480],[1285,385]),
- R('Bedroom 4 · dressing','חדר שינה 4',rect(1190,515,1305,630),[1265,575],[1210,575]),
- R('Bedroom 4','חדר שינה 4',rect(1070,630,1305,835),[1145,700],[1250,800]),
+ R('Master bedroom','חדר שינה הורים',rect(985,350,1190,630),[1160,560],[1020,460]),
+ R('Master bathroom','חדר רחצה הורים',rect(1190,350,1305,630),[1225,410],[1270,560]),
  R('Laundry room','חדר כביסה',rect(540,350,710,470),[565,415],[690,430]),
  R('Laundry vestibule','',rect(710,350,790,470),[750,440],[750,370]),
  R('Family bathroom','חדר רחצה',[[600,470],[790,470],[790,618],[580,618]],[720,575],[640,520]),
  R('Utility room','חדר שירות',rect(612,702,758,780),[675,745],[735,770]),
  R('Sun terrace','מרפסת שמש',rect(655,1090,1290,1325),[740,1210],[1000,1210]),
- R('Living room','סלון',rect(1070,835,1305,1090),[1088,885],[1250,1040]),
+ R('Living room','סלון',rect(1070,630,1305,1090),[1088,885],[1250,1040]),
  R('Dining','פינת אוכל',rect(840,700,1070,835),[880,760],[1030,750]),
  R('Entrance','כניסה',rect(560,780,680,909),[630,845],[900,930]),
  R('Kitchen','מטבח',rect(597,835,1070,1090),[860,980],[700,980]),
