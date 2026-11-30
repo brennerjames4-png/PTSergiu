@@ -74,7 +74,7 @@ select{max-width:52vw}
   <p><b>Overview:</b> drag to rotate, pinch or scroll to zoom, tap a floor to step in. On a keyboard, arrow keys move the camera over the rooms and + / − zoom.</p>
   <p><b>Walk / Follow:</b> joystick or W A S D to move, drag to look. Follow shows a person from behind, like a game.</p>
   <p><b>Sun &amp; time:</b> real sun for Petah Tikva by hour and month.</p>
-  <small>14th floor, Petah Tikva. Layout follows the developer's plan; sizes are scaled from it. Finishes and the outside view are illustrative.</small>
+  <small>17th floor, Vega tower, Neve Gan, Petah Tikva. Walls, doors, windows and bathroom fittings follow the developer's official 1:50 plans for apartment 66. Furniture, finishes and the outside view are illustrative.</small>
   <button id="hClose">Start</button>
 </div>
 <div id="joy"><div id="knob"></div></div>
@@ -82,9 +82,9 @@ select{max-width:52vw}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const S=0.0152, CX=900, CY=830, H=2.7, FLOOR_Y=-43, TH=21.5*Math.PI/180, C=Math.cos(TH), SN=Math.sin(TH);
+const S=0.0152, CX=1101.43, CY=972.29, H=2.7, FLOOR_Y=-52.5, TH=20*Math.PI/180, C=Math.cos(TH), SN=Math.sin(TH);
 const W=(x,y)=>[(x-CX)*S,(y-CY)*S];
-const FM={x:362,y:375,c:[125,110]}, FB={x:472,y:832,c:[105,220]}, FS={x:342,y:780,c:[64,100]};
+const FM={x:558.63,y:584.83}, FS={x:556.24,y:957.83}, FB={x:683.82,y:1007.09};
 const P=(f,u,v)=>f?[f.x+u*C-v*SN,f.y+u*SN+v*C]:[u,v];
 const ROT=f=>f?-TH:0;
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -263,93 +263,90 @@ function floorPoly(pts,m,y=0,ceil=true){floorsPlan.push(pts);
   if(ceil){const cm=new THREE.Mesh(g,mat.ceil);cm.rotation.x=-Math.PI/2;cm.position.y=H;cm.castShadow=true;scene.add(cm);ceilings.push(cm)}
 }
 const rectP=(f,u1,v1,u2,v2)=>[[u1,v1],[u2,v1],[u2,v2],[u1,v2]].map(p=>P(f,p[0],p[1]));
-const mamBL=P(FM,0,220),mamBR=P(FM,250,220),mamTR=P(FM,250,0),masTL=P(FB,0,0),masTR=P(FB,210,0),stTL=P(FS,0,0),stTR=P(FS,128,0);
-floorPoly([[540,350],[1305,350],[1305,1090],[597,1088],masTR,[568,869.8],[612,712],mamBR,mamTR,[540,445]],mat.porcelain);
-floorPoly(rectP(FM,0,0,250,220),mat.oak);
-floorPoly(rectP(FB,0,0,210,440),mat.oak);
-floorPoly(rectP(FS,0,0,128,200),mat.stoneF);
-floorPoly([mamBL,mamBR,[612,712],[568,869.8],masTL,stTR,stTL],mat.stoneF);
-floorPoly([[655,1090],[1290,1090],[1290,1325],[655,1325]],mat.deck,-0.03,false);
-// finish overlays (no extra ceiling)
+const EX=16,IN=7;
+const kk=v=>v*0.3798026315789474;
+floorPoly([[868.61,522.61],[1472.87,522.61],[1472.87,1216.89],[868.61,1216.89]],mat.porcelain);
+floorPoly([P(FM,234.34,-26.59),[868.61,639.97],[868.61,1036.48],P(FB,197.12,-2.28),P(FB,73.68,-2.28),P(FB,73.68,-159.14),P(FB,-27.73,-159.14)],mat.porcelain);
+floorPoly(rectP(FM,-6.46,-13.29,226.74,193.7),mat.oak);
+floorPoly(rectP(FB,0,-2.28,188.76,389.68),mat.oak);
+floorPoly(rectP(FS,0,0,91.91,203.19),mat.stoneF);
+floorPoly([P(FB,-162.56,-151.92),P(FB,73.68,-151.92),P(FB,73.68,-15.19),P(FB,-162.56,-15.19)],mat.stoneF);
+floorPoly([[871.65,1228.66],[1443.25,1228.66],[1443.25,1426.16],[871.65,1426.16]],mat.deck,-0.03,false);
+floorPoly([[725.04,529.82],[865.95,529.82],[865.95,635.03],[786.19,635.03],P(FM,227.88,-28.49),[698.84,606.17]],mat.stoneF,-0.02,false);
 const ov=(pts,m)=>floorPoly(pts,m,0.003,false);
-ov(rectP(null,790,350,985,628),mat.oak);ov(rectP(null,985,350,1190,630),mat.oak);
-ov(rectP(null,540,350,710,470),mat.bathF);ov(rectP(null,710,350,790,470),mat.bathF);ov([[600,470],[790,470],[790,618],[580,618]],mat.bathF);ov(rectP(null,1190,350,1305,605),mat.bathF);ov(rectP(null,1190,605,1305,751),mat.oak);ov(rectP(null,1069,628,1190,751),mat.oak);
-floorPoly(rectP(FB,0,0,145,200),mat.bathF,0.003,false);
-
-// building below + slab
+ov(rectP(null,964.7,530.96,1148.9,772.9),mat.oak);
+ov(rectP(null,786.19,650.22,959,769.1),mat.bathF);
+ov(rectP(null,871.65,530.96,951.41,645.66),mat.bathF);
+ov(rectP(null,1359.69,530.96,1464.14,729.22),mat.bathF);
+ov(rectP(null,826.07,854.56,938.11,930.52),mat.bathF);
+ov([[1154.6,530.96],[1355.9,530.96],[1355.9,733.02],[1464.14,733.02],[1464.14,882.28],[1237.4,882.28],[1237.4,842.4],[1154.6,842.4]],mat.oak);
+floorPoly(rectP(FB,0,0,99.51,175.85),mat.bathF,0.003,false);
 const fac=nightM({map:rep(T.facade,4,3),roughness:.8});
 function tower(f,u1,v1,u2,v2){const m=box(f,u1,v1,u2,v2,FLOOR_Y,-0.04-FLOOR_Y,fac,false,false);m.material=fac;return m}
-tower(null,540,350,1305,1090);tower(FM,0,0,250,220);tower(FB,0,0,210,440);tower(FS,-40,-120,128,200);
-box(null,655,1090,1290,1325,-0.6,0.55,M(0xe4ded4),false,false);
-
-// ---------- walls (main block) ----------
-const EX=16,IN=7;
-wall(null,540,350,1305,350,[[45,105,'win',{sill:1.5,top:2.2}],[320,410,'win',{curt:1}],[500,570,'win',{curt:1}],[690,740,'win',{sill:1.5,top:2.2}]],EX);
-wall(null,1305,350,1305,1090,[[330,400,'win',{curt:1}],[555,705,'win',{sill:0.45,top:2.45,curt:1}]],EX);
-wall(null,1305,1090,597,1088,[[50,190,'win',{sill:0.45,top:2.45,curt:1}],[265,485,'slide'],[500,580,'win']],EX);
-wall(null,540,350,540,445,[],EX);
-// bathrooms
-wall(null,mamTR[0],mamTR[1],710,470,[]);
-wall(null,710,470,790,470,[[12,67,'door',{s:-1,h:'b'}]]);
-wall(null,710,350,710,470,[[3,49,'door',{s:-1,h:'a'}]]);
-wall(null,600,470,580,618,[]);
-wall(null,580,618,790,618,[[90,145,'door',{s:-1,h:'a'}]]);
-wall(null,790,350,790,628,[]);
-// bedrooms 2/3
-wall(null,790,628,985,628,[[128,183,'door',{s:-1,h:'b'}]]);
-wall(null,985,350,985,628,[]);
-wall(null,985,630,1069,630,[[6,61,'door',{s:-1,h:'a'}]]);
-wall(null,1190,350,1190,605,[[16,70,'door',{s:-1,h:'a'}]]);
-wall(null,1190,605,1305,605,[]);
-// new wall (revised plan) between the master suite and the living room, with a short return at the hall end
-wall(null,1069,751,1305,751,[]);
-wall(null,1069,630,1069,751,[]);
-// bedroom 4
-// dining partition, utility, kitchen wall
-wall(null,840,700,1070,700,[],IN);
-wall(null,612,702,758,702,[[40,95,'door',{s:1,h:'a'}]]);
-wall(null,758,702,758,780,[]);
-wall(null,758,780,593,780,[]);
-wall(null,680,893,680,1088,[]);
-// entrance with front door, outer corridor wall
-wall(null,612,712,568,869.8,[[80,142,'front',{s:-1,h:'a',open:18}]],EX);
-wall(null,mamBR[0],mamBR[1],612,712,[],EX);
-// safe room (mamad)
-wall(FM,0,0,250,0,[[60,110,'win',{sill:1.0,top:2.0}]],20);
-wall(FM,250,0,250,220,[[150,205,'mamad',{s:1,h:'b',open:85}]],20);
-wall(FM,250,220,0,220,[],20);
-wall(FM,0,220,0,0,[],20);
-// master suite
-wall(FB,0,0,210,0,[[148,200,'door',{s:1,h:'b'}]],EX);
-wall(FB,210,0,210,440,[],EX);
-wall(FB,210,440,0,440,[[55,165,'win',{curt:1}]],EX);
-wall(FB,0,440,0,0,[],EX);
-wall(FB,145,0,145,200,[[120,175,'door',{s:1,h:'b'}]]);
-wall(FB,0,200,145,200,[]);
-// storage
-wall(FS,0,0,128,0,[[78,122,'door',{s:1,h:'b',open:30}]],10);
-wall(FS,128,0,128,200,[],10);wall(FS,128,200,0,200,[],10);wall(FS,0,200,0,0,[],10);
-// lobby
-wall(null,mamBL[0],mamBL[1],stTL[0],stTL[1],[],EX);
-wall(null,stTR[0],stTR[1],masTL[0],masTL[1],[],10);
-// terrace glass balustrade
-[[655,1090,655,1325],[655,1325,1290,1325],[1290,1325,1290,1090]].forEach(q=>{const sg=seg(null,...q);
-  slab(sg,0,sg.L,0,0.2,0,0.3,mat.wall,true,true);slab(sg,0,sg.L,0,0.015,0.3,0.78,mat.glass,false);slab(sg,0,sg.L,0,0.06,1.08,0.04,mat.rail,false)});
+tower(null,860.25,514.63,1481.23,1228.66);tower(FM,-13.29,-26.59,234.34,201.3);tower(FB,-163.32,-163.32,205.47,406.39);tower(FS,-13.29,-13.29,105.21,216.49);tower(null,740.62,527.93,868.61,1025.47);
+box(null,860.25,1216.89,1481.23,1439.45,-0.6,0.55,M(0xe4ded4),false,false);
+wall(null,868.61,522.61,1472.87,522.61,[[164.45,242.31,'win',{curt:1}],[323.97,403.73,'win',{curt:1}]],15.95);
+wall(null,1472.87,522.61,1472.87,1216.89,[[31.9,71.78,'win',{sill:1.5,top:2.2}],[147.74,200.92,'win',{sill:1.2,top:2.2}],[259.79,312.96,'win',{curt:1}],[372.59,425,'win',{curt:1}],[520.71,598.95,'win',{sill:0.45,top:2.45,curt:1}]],15.95);
+wall(null,1472.87,1216.89,816.58,1216.89,[[41.02,251.81,'slide'],[466.4,544.26,'win',{sill:0.95}]],15.95);
+wall(null,868.61,522.61,868.61,641.87,[],6.46);
+wall(null,782.39,641.87,871.65,641.87,[],15.19);
+wall(null,871.65,646.8,957.86,646.8,[[20.89,72.16,'door',{s:-1,h:'b'}]],6.46);
+wall(null,782.39,641.87,782.39,776.7,[],7.6);
+wall(null,782.39,776.7,740.62,761.5,[],5.7);
+wall(null,782.39,772.9,1151.56,772.9,[[68.36,117.74,'door',{s:-1,h:'a'}],[307.64,353.22,'door',{s:-1,h:'b'}]],7.6);
+wall(null,958.24,522.61,958.24,772.9,[],11.39);
+wall(null,1151.56,522.61,1151.56,845.44,[[261.68,311.06,'door',{s:-1,h:'b'}]],6.46);
+wall(null,1010.28,845.44,1237.4,845.44,[],6.46);
+wall(null,1237.4,845.44,1237.4,885.7,[],6.46);
+wall(null,1237.4,885.7,1472.87,885.7,[],6.46);
+wall(null,1355.9,522.61,1355.9,782.39,[[9.87,45.2,'door',{s:-1,h:'a'}]],7.6);
+wall(null,1355.9,733.02,1472.87,733.02,[],7.6);
+wall(null,823.41,851.52,941.15,851.52,[[61.53,114.7,'door',{s:1,h:'b'}]],5.7);
+wall(null,823.41,851.52,823.41,933.55,[],5.7);
+wall(null,941.15,851.52,941.15,933.55,[],5.7);
+wall(null,823.41,933.55,941.15,933.55,[],5.7);
+wall(null,868.61,1033.06,868.61,1216.89,[],6.46);
+wall(null,868.61,1036.48,921.02,1036.48,[],6.46);
+wall(null,698.84,606.17,725.04,524.13,[],7.6,{h:1.15,noSkirt:1});wall(null,725.04,524.13,868.61,524.13,[],7.6,{h:1.15,noSkirt:1});
+wall(FM,-13.29,-13.29,232.44,-13.29,[[57.73,131.79,'win',{sill:1.0,top:2.0}]],26.59);
+wall(FM,226.74,-26.59,226.74,193.7,[[144.33,200.54,'mamad',{s:-1,h:'b',open:80}]],15.19);
+wall(FM,232.44,193.7,-13.29,193.7,[],13.67);
+wall(FM,-6.46,200.54,-6.46,-26.59,[],13.29);
+wall(FB,-27.73,-159.14,82.42,-159.14,[],15.19);
+wall(FB,73.68,-159.14,73.68,-0.76,[[61.53,133.69,'front',{s:-1,h:'b',open:18}]],17.09);
+wall(FB,-162.56,-159.14,-162.56,-15.19,[],11.39);
+wall(FS,-6.46,-6.46,98.37,-6.46,[[19.75,95.71,'door',{s:1,h:'b',open:30}]],13.29);
+wall(FS,98.37,-13.29,98.37,209.65,[],13.29);
+wall(FS,105.21,209.65,-13.29,209.65,[],13.29);
+wall(FS,-6.46,216.49,-6.46,-13.29,[],13.29);
+wall(FB,-9.5,406.39,-9.5,-15.19,[],18.99);
+wall(FB,-18.99,-7.6,102.93,-7.6,[],15.19);
+wall(FB,67.23,-2.28,197.12,-2.28,[[49.37,98.75,'door',{s:1,h:'a'}]],6.46);
+wall(FB,102.93,-7.6,102.93,179.27,[[75.2,116.98,'door',{s:1,h:'a'}]],6.84);
+wall(FB,-9.5,179.27,106.34,179.27,[],6.46);
+wall(FB,197.12,-2.28,197.12,406.39,[[259.03,338.78,'win',{curt:1}]],17.09);
+wall(FB,205.47,398.03,-18.99,398.03,[],17.09);
+[[867.09,1222.96,867.09,1431.86],[867.09,1431.86,1447.05,1431.86]].forEach(q=>{const sg=seg(null,...q);slab(sg,0,sg.L,0,0.2,0,0.3,mat.wall,true,true);slab(sg,0,sg.L,0,0.015,0.3,0.78,mat.glass,false);slab(sg,0,sg.L,0,0.06,1.08,0.04,mat.rail,false)});
+wall(null,1470.6,1216.89,1470.6,1412.87,[],17.09,{noSkirt:1});
 
 // ---------- paint, tiles, backsplash ----------
-panel(FB,0,440,0,0,1,EX,25,170,0.081,H-0.08,mat.sage);             // master bed wall
-panel(null,540,350,1305,350,1,EX,250,320,0.081,H-0.08,mat.dusk);    // bedroom 2 bed wall
-panel(null,985,350,985,628,-1,IN,55,190,0.081,H-0.08,mat.clay);    // master bed wall
-panel(null,840,700,1070,700,1,IN,0,230,0.081,H-0.08,mat.greige);     // dining wall
-// TV wall oak slats
-
-// bathroom tiles
 const tl=(f,x1,y1,x2,y2,s,t,a,b,h=2.4,m=mat.tileW,T0=T.wallTile,sz=[0.6,1.2])=>{const mm=m.clone();const sg=seg(f,x1,y1,x2,y2);a=a??0;b=b??sg.L;mm.map=rep(T0,(b-a)*S/sz[0],h/sz[1]);slab(sg,a,b,s*(t/2+0.6),0.012,0,h,mm,false)};
-tl(null,mamTR[0],mamTR[1],710,470,-1,IN);tl(null,600,470,580,618,-1,IN);tl(null,790,350,790,628,1,IN,120,265);
-tl(null,mamTR[0],mamTR[1],710,470,1,IN,10,100);
-tl(null,1305,350,1305,605,1,EX,8,250);tl(null,1190,350,1190,605,-1,IN,74,255);tl(null,1190,605,1305,605,-1,IN,0,115);
-tl(FB,0,0,0,200,-1,EX,0,200,2.4,mat.tileW,T.zellige,[0.8,0.8]);tl(FB,0,0,145,0,1,EX,0,140);
-{const sg=seg(null,680,893,680,1088);const mm=mat.tileW.clone();mm.map=rep(T.splash,122*S/0.6,0.55/0.6);slab(sg,50,172,-(IN/2+0.6),0.012,0.92,0.55,mm,false)}
+panel(null,868.61,522.61,1472.87,522.61,1,15.95,97.99,168.25,0.081,H-0.08,mat.dusk);
+panel(null,1151.56,522.61,1151.56,845.44,-1,6.46,56.97,206.99,0.081,H-0.08,mat.clay);
+panel(FB,-9.5,406.39,-9.5,-15.19,1,18.99,41.78,178.51,0.081,H-0.08,mat.sage);
+tl(null,782.39,641.87,871.65,641.87,1,15.19,undefined,undefined);
+tl(null,782.39,641.87,782.39,776.7,-1,7.6,0,127.23);
+tl(null,958.24,522.61,958.24,772.9,1,11.39,127.61,246.49);
+tl(null,871.65,646.8,957.86,646.8,1,6.46,0,20.89);
+tl(null,871.65,646.8,957.86,646.8,1,6.46,72.16,86.22);
+tl(null,1472.87,522.61,1472.87,1216.89,1,15.95,8.36,206.61);
+tl(null,1355.9,522.61,1355.9,782.39,-1,7.6,47.48,210.41);
+tl(null,1355.9,733.02,1472.87,733.02,-1,7.6,undefined,undefined);
+tl(null,823.41,851.52,823.41,933.55,-1,5.7,undefined,undefined);
+tl(null,823.41,933.55,941.15,933.55,-1,5.7,undefined,undefined);
+tl(FB,-9.5,-15.19,-9.5,179.27,-1,18.99,7.6,189.9,2.4,mat.tileW,T.zellige,[0.8,0.8]);
+tl(FB,-18.99,-7.6,102.93,-7.6,1,15.19,18.99,121.54);
+{const sg=seg(null,868.61,1033.06,868.61,1216.89);const mm=mat.tileW.clone();mm.map=rep(T.splash,120.02*S/0.6,0.55/0.6);slab(sg,43.3,163.32,-(6.46/2+0.6),0.012,0.92,0.55,mm,false)}
 
 // ---------- furniture & fittings ----------
 const face={'+u':[1,0],'-u':[-1,0],'+v':[0,1],'-v':[0,-1]};
@@ -492,112 +489,97 @@ function towelRail(f,x1,y1,x2,y2,side,t,a,b,col){const sg=seg(f,x1,y1,x2,y2);con
   slab(sg,a+2,b-2,side*(t/2+0.065/S),0.035,0.62,0.5,col||FM2.towel,true);slab(sg,a+2,b-2,side*(t/2+0.065/S),0.05,1.08,0.05,col||FM2.towel,false)}
 function bathMat(f,u1,v1,u2,v2){box(f,u1,v1,u2,v2,0.004,0.012,FM2.towel,false,false)}
 
-// Bedroom 2
-bedReal(null,800,372,860,500,'-v',mat.duvet,mat.navy);
-deskReal(null,945,380,983,470,'-u');officeChair(null,922,425,'+u',mat.mustard);tableLamp(null,968,395,0.735);
-wardrobe(null,793,580,905,624,'-v',mat.lacq);
-box(null,808,505,852,545,0.002,0.008,M(0xffffff,{map:T.rug2}),false,false);
-art(null,790,350,790,628,-1,IN,40,110,1.2,0.75,2,['#e9e3d6','#a9b9c2','#6f8796','#d98c5f']);
-flush(887,480);
-// New master bedroom (former bedroom 3)
-bedReal(null,990,415,1118,530,'-u',mat.duvet,mat.terra);
-nightstand(null,990,386,1016,412,'+u');nightstand(null,990,533,1016,559,'+u');tableLamp(null,1001,398,0.545);tableLamp(null,1001,546,0.545);
-wardrobe(null,1082,712,1186,748,'-v',mat.walnut);wardrobe(null,1196,712,1294,748,'-v',mat.walnut);
-box(null,1060,425,1160,520,0.002,0.008,M(0xffffff,{map:T.rug2}),false,false);
-art(null,985,350,985,628,-1,IN,72,172,1.3,0.6,0,['#efe6d8','#c87f5e','#e0b35a','#7c8f6e']);
-flush(1087,480);
-// Master bathroom (en-suite and dressing merged): toilet, basin, walk-in shower
-toilet(null,1262,358,1295,412,'-v');vanity(null,1259,440,1296,500,'+u');bathMat(null,1225,515,1275,540);
-box(null,1209,548,1296,601,0,0.035,mat.white,true);box(null,1248,571,1258,579,0.036,0.002,mat.steel,false,false);
-{const sg=seg(null,1209,548,1209,601);slab(sg,0,53,0,0.01,0.035,1.95,mat.glass,false,true);slab(sg,0,53,0,0.02,1.98,0.02,mat.steel,false)}
-{const g=at(null,1252,590);lcy(g,0,2.3,0.0,0.012,0.4,mat.steel);lcy(g,0,2.28,0,0.13,0.015,mat.steel);lb(g,0.3,1.0,0.17,0.04,0.12,0.03,mat.steel)}
-towelRail(null,1190,350,1190,605,-1,IN,110,160);
-downlight(1240,430);downlight(1252,575);
-// Living
-// Living
-tvUnit(null,1100,755,1270,781,'+v');
-tv(null,1069,751,1305,751,1,IN,116,1.45,1.05);
-[[1150,690],[1250,690],[1150,790],[1250,790]].forEach(p=>downlight(...p));
-box(null,1112,905,1293,1083,0.001,0.012,M(0xffffff,{map:T.rug}),false,false);
-sofaPiece(null,1110,1018,1235,1082,'-v','R',2);sofaPiece(null,1235,955,1295,1082,'-u','L',2);
-[[1135,1058,mat.mustard,0.2],[1175,1060,mat.sage,-0.1],[1214,1058,mat.terra,0.15]].forEach(([x,y,m,r])=>cushion(at(null,x,y,'-v'),0,0.47,0,0.42,m,r));
-[[1272,995,mat.navy,0.1],[1272,965,FM2.towelG,-0.15]].forEach(([x,y,m,r])=>cushion(at(null,x,y,'-u'),0,0.47,0,0.42,m,r));
-{const g=fit(null,1112,1020,1126,1062,'-v').g;lb(g,0,0.6,0,0.24,0.03,0.6,mat.terra,0.012);lb(g,0.12,0.25,0,0.02,0.36,0.6,mat.terra,0.01)}
-coffeeTable(null,1140,930,1210,990);
-plantReal(null,1288,882,1.25,'tall');
-{const p=W(1100,1072);cyl(null,1098,1072,0.15,0,0.03,mat.dark);cyl(null,1098,1072,0.012,0.03,1.5,mat.dark);const sh=add(new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.22,0.28,24,1,true),mat.shade),false);sh.position.set(p[0],1.6,p[1])}
-[[1120,920],[1260,920],[1120,1050],[1260,1050]].forEach(p=>downlight(...p));
-// Dining
-tableReal(null,915,718,1030,788,'+v');
-[935,972,1010].forEach(x=>{diningChair(null,x,720,'+v');diningChair(null,x,794,'-v')});
-{const g=at(null,972,753);vase(g,0,0.75,0,0.3,FM2.ceram);vase(g,0.22,0.75,0.05,0.16,FM2.ceramD);books(g,-0.3,0.75,0,2,0.3,true)}
-linear(925,1020,753,0.85);
-art(null,840,700,1070,700,1,IN,70,195,1.3,1.0,1,['#ece3d3','#c47c55','#2f4a5a','#d8b46a']);
-// Kitchen run along x=680
-box(null,683,895,727,940,0,2.3,mat.cab,true);box(null,727,931,728.5,933,0.9,0.9,mat.handle,false,false);          // integrated fridge
-box(null,683,940,727,1070,0.1,0.78,mat.cab,true);box(null,683,940,727,1070,0,0.1,mat.dark,false,false);
-box(null,681,940,729,1070,0.88,0.04,mat.stoneTop);
-for(let y=966;y<1070;y+=26)box(null,727,y-0.3,727.8,y+0.3,0.12,0.72,mat.dark,false,false);box(null,727,940,728.3,1070,0.8,0.02,mat.handle,false,false);
-box(null,690,948,722,990,0.921,0.006,mat.blackGloss);box(null,727,898,728,937,1.2,0.012,mat.dark,false,false);box(null,727,931,728.5,933,0.9,0.9,mat.handle,false,false);cyl(null,705,1003,0.08,0.92,0.2,mat.steel,0.09);box(null,692,1007,716,1020,0.92,0.02,mat.oakSolid);cyl(null,706,960,0.12,0.925,0.1,mat.dark,0.12);                                                                 // induction hob
-box(null,727,950,728,988,0.2,0.55,mat.blackGloss,false,false);                                                       // oven door
-box(null,691,1025,721,1060,0.905,0.02,mat.steel);cyl(null,686,1042,0.015,0.92,0.32,mat.steel);                      // sink + tap
-box(null,683,995,703,1070,1.47,0.8,mat.cab);
-const hoodM=M(0x9ea3a6,{metalness:.3,roughness:.5});box(null,683,955,700,983,1.62,0.95,hoodM);box(null,683,950,712,988,1.55,0.08,hoodM);                       // hood
-for(let y=1020;y<1070;y+=25)box(null,703,y-0.3,703.8,y+0.3,1.47,0.8,mat.dark,false,false);
-// island + stools
-box(null,937,905,1000,1055,0,0.88,mat.cabWood,true);box(null,933,901,1004,1059,0.88,0.05,mat.stoneTop);
-[930,965,1000,1035].forEach(y=>{barStool(null,916,y);barStool(null,1021,y)});
-cyl(null,968,940,0.11,0.93,0.06,mat.white);[[960,940],[970,944],[965,934]].forEach(p=>ball(null,...p,1.02,0.035,mat.mustard));
-[940,980,1020].forEach(y=>pendant(968,y,null,0.85,'cone'));
-[[705,955],[705,1010],[705,1060],[820,940],[820,1040]].forEach(p=>downlight(...p));
-// Bathrooms
-tub(null,602,488,655,608);toilet(null,668,483,705,530,'-v');vanity(null,748,560,785,612,'+u');towelRail(null,790,350,790,628,1,IN,140,185);bathMat(null,658,548,700,600);downlight(690,560);downlight(630,520);
-box(null,664,403,704,468,0,2.25,mat.lacq,true);
-[0.48,1.15].forEach(h=>{const c=P(null,663.6,422),w=W(c[0],c[1]);const ring=add(new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.02,32),mat.steel),false);ring.rotation.z=Math.PI/2;ring.position.set(w[0]-0.005,h,w[1]);const gl=add(new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,0.03,32),mat.blackGloss),false);gl.rotation.z=Math.PI/2;gl.position.set(w[0]-0.01,h,w[1]);box(null,663.4,406,664,438,h+0.27,0.06,mat.dark,false,false)});
-box(null,663.6,440.5,664.2,441.5,0,2.25,mat.dark,false,false);box(null,663.6,405,664.2,440,0.8,0.01,mat.dark,false,false);box(null,662.6,446,663.6,447,0.9,0.3,mat.handle,false,false);downlight(600,410);downlight(750,410);
-// Utility
-box(null,705,756,752,777,0,0.88,mat.white,true);box(null,705,756,752,777,0.88,0.03,mat.stoneTop);downlight(680,740);
-// Entrance & hall
-
-art(null,758,780,593,780,-1,IN,10,90,1.05,1.0,2,['#eee6d8','#c8b79c','#8e7b62','#e0a66d']);
-{const sg=seg(null,612,712,568,869.8);slab(sg,20,70,-(EX/2+0.02/S),0.02,0.8,1.5,mat.mirror,false)}
-[[600,830],[640,880],[650,655],[760,655],[870,655],[980,655],[1040,760],[790,760]].forEach(p=>downlight(...p));
-// Terrace
-sofaPiece(null,930,1140,1035,1188,'+v','both',3,M(0x9a948a,{bumpMap:T.weave,bumpScale:.004,roughness:1}));
-cyl(null,985,1222,0.36,0.72,0.04,mat.oakSolid);cyl(null,985,1222,0.04,0,0.72,mat.dark);
-diningChair(null,900,1218,'+u',mat.outdoor);diningChair(null,1068,1222,'-u',mat.outdoor);
-plantReal(null,1270,1300,1,'bush');plantReal(null,675,1110,0.9,'bush');
-[[760,1092],[1180,1092]].forEach(([x,y])=>{const w=W(x,y);const m=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.2,0.08),mat.lamp);m.position.set(w[0],2.1,w[1]+0.16);scene.add(m)});
-// Safe room (mamad)
-wardrobe(FM,10,14,40,168,'+u',mat.lacq);wardrobe(FM,115,12,238,42,'+v',mat.lacq);wardrobe(FM,10,180,110,208,'-v',mat.lacq);
-flush(140,110,FM);
-// Master suite
-vanity(FB,55,4,140,34,'-v');
-box(FB,4,40,55,112,0,0.04,mat.white);box(FB,54,40,56,112,0.04,2.0,mat.glass,false,false);cyl(FB,20,60,0.1,2.15,0.01,mat.steel);
-toilet(FB,6,150,44,190,'-u');towelRail(FB,0,200,145,200,-1,IN,60,110,FM2.towelG);bathMat(FB,60,120,110,150);downlight(100,100,FB);downlight(30,75,FB);
-wardrobe(FB,8,204,145,242,'+v',mat.walnut);
-bedReal(FB,4,290,128,395,'-u',mat.duvet,mat.terra);
-nightstand(FB,4,260,32,288,'+u');nightstand(FB,4,397,32,425,'+u');tableLamp(FB,14,272,0.545);tableLamp(FB,14,413,0.545);
-box(FB,188,300,207,400,0,0.75,mat.walnut,true);
-tv(FB,210,0,210,440,1,EX,350,1.2,1.15);
-art(FB,0,440,0,0,1,EX,65,175,1.4,0.7,0,['#f1ebe0','#9fae92','#c98d6b','#e2c27a']);
-box(FB,100,252,185,285,0.001,0.01,M(0xffffff,{map:T.rug2}),false,false);
-flush(130,345,FB,0.25);[[180,40],[180,130]].forEach(p=>downlight(...p,FB));
 // Electricals: air conditioners, smoke detectors, small fittings
 function onWall(f,x1,y1,x2,y2,side,t,d){const sg=seg(f,x1,y1,x2,y2),p=sg.at(d,side*(t/2)),w=W(p[0],p[1]),g=new THREE.Group();g.position.set(w[0],0,w[1]);g.rotation.y=sg.ang+(side>0?0:Math.PI);scene.add(g);return g}
 function acUnit(...a){const g=onWall(...a);lb(g,0,2.2,0.11,0.86,0.3,0.21,M(0xf7f7f5,{roughness:.35}),0.035);lb(g,0,2.23,0.215,0.78,0.022,0.006,M(0x3a3d40));lb(g,0.32,2.44,0.221,0.025,0.01,0.004,mat.lamp);lb(g,-0.2,2.47,0.221,0.3,0.004,0.004,M(0xd6d6d4))}
-acUnit(null,1305,350,1305,1090,1,EX,520);acUnit(null,790,350,790,628,-1,IN,62);acUnit(null,1190,350,1190,630,1,IN,205);acUnit(FB,210,0,210,440,1,EX,350);acUnit(FM,0,220,0,0,1,20,110);
-[[860,662],[1180,960],[900,480],[1090,480],[1185,740],[P(FB,130,330)],[P(FM,125,110)]].forEach(q=>{const pt=q.length===1?q[0]:q,w=W(pt[0],pt[1]);const m=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.06,0.035,24),M(0xf8f8f6,{roughness:.4}));m.position.set(w[0],H-0.018,w[1]);scene.add(m);ceilings.push(m);const l=new THREE.Mesh(new THREE.SphereGeometry(0.004,6,4),M(0x30ff60,{emissive:0x20ff50}));l.position.set(w[0]+0.03,H-0.037,w[1]);scene.add(l);ceilings.push(l)});
 function rollHolder(...a){const g=onWall(...a);lb(g,0,0.68,0.03,0.12,0.012,0.012,mat.steel);const rl=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,0.1,20),M(0xfbfbf9,{roughness:.9}));rl.rotation.z=Math.PI/2;rl.position.set(0,0.62,0.07);g.add(rl)}
-rollHolder(null,mamTR[0],mamTR[1],710,470,1,IN,124);rollHolder(null,1305,350,1305,515,1,EX,72);rollHolder(FB,0,200,145,200,-1,IN,52);
-{const g=at(null,705,1000);lcy(g,0.06,0.92,0.08,0.055,0.15,FM2.ceramD);for(let i=0;i<4;i++){const u=new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.006,0.3,6),i%2?FM2.oakV:mat.steel);u.position.set(0.06+(i-1.5)*0.012,1.12,0.08);u.rotation.z=(i-1.5)*0.12;g.add(u)}
- lcy(g,-0.02,0.92,0.36,0.03,0.18,M(0xf2efe9,{roughness:.3}))}
-// Storage + lobby
-flush(64,100,FS,0.15);
-{const sg=seg(null,mamBL[0],mamBL[1],stTL[0],stTL[1]);[[30,95],[120,185]].forEach(([a,b])=>{slab(sg,a,b,-(EX/2+0.01/S),0.02,0,2.2,mat.steel,false);slab(sg,(a+b)/2-0.2,(a+b)/2+0.2,-(EX/2+0.02/S),0.005,0,2.2,mat.dark,false)})}
-[[420,700],[460,770],[520,760]].forEach(p=>downlight(...p));
-
-warmLight(1190,960,0.5);warmLight(968,980,0.45);warmLight(972,753,0.4);warmLight(860,660,0.3);P(FB,130,345)&&warmLight(...P(FB,130,345),0.35);warmLight(1130,480,0.25);warmLight(880,480,0.25);warmLight(1185,720,0.25);warmLight(...P(FM,140,110),0.3);warmLight(650,540,0.2);warmLight(1250,430,0.2);warmLight(...P(FB,80,100),0.2);warmLight(625,840,0.25);warmLight(960,1160,0.3);
+// Layout from the official plans
+bedReal(null,972.29,533.62,1031.54,665.03,'-v',mat.duvet,mat.navy);
+deskReal(null,1120.42,550.71,1147,629.71,'-u');officeChair(null,1103.33,590.21,'+u',mat.mustard);tableLamp(null,1137.51,560.21,0.735);
+wardrobe(null,966.6,731.12,1083.2,769.1,'-v',mat.lacq);
+box(null,1036.86,577.3,1078.64,638.07,0.002,0.008,M(0xffffff,{map:T.rug2}),false,false);
+art(null,958.24,522.61,958.24,772.9,-1,11.39,64.57,129.13,1.2,0.75,2,['#e9e3d6','#a9b9c2','#6f8796','#d98c5f']);flush(1057.75,653.26);
+bedReal(null,1156.5,592.49,1287.91,697.7,'-u',mat.duvet,mat.terra);
+nightstand(null,1156.5,570.84,1185.74,589.45,'+u');nightstand(null,1156.5,700.74,1185.74,719.35,'+u');tableLamp(null,1167.89,579.96,0.545);tableLamp(null,1167.89,710.23,0.545);
+wardrobe(null,1243.85,842.4,1352.1,881.52,'-v',mat.walnut);wardrobe(null,1354,842.4,1462.24,881.52,'-v',mat.walnut);
+box(null,1298.93,603.89,1352.1,687.44,0.002,0.008,M(0xffffff,{map:T.rug2}),false,false);
+art(null,1151.56,522.61,1151.56,845.44,-1,6.46,91.15,174.71,1.3,0.6,0,['#efe6d8','#c87f5e','#e0b35a','#7c8f6e']);flush(1253.35,668.45);
+toilet(null,1413.63,546.92,1463,578.06,'+u');vanity(null,1431.86,609.58,1463,651.36,'+u');bathMat(null,1382.48,645.66,1416.66,668.45);
+box(null,1361.59,676.05,1463,729.98,0,0.035,mat.white,true);{const sg=seg(null,1361.59,676.05,1412.87,676.05);slab(sg,0,sg.L,0,0.01,0.035,1.95,mat.glass,false,true);slab(sg,0,sg.L,0,0.02,1.98,0.02,mat.steel,false)}
+{const g=at(null,1371.09,702.63);lcy(g,0,2.3,0,0.012,0.4,mat.steel);lcy(g,0,2.28,0,0.13,0.015,mat.steel)}
+towelRail(null,1355.9,522.61,1355.9,782.39,-1,7.6,60.77,94.95);rollHolder(null,1472.87,522.61,1472.87,1216.89,1,15.95,63.05);downlight(1405.27,592.49);downlight(1405.27,702.63);
+tub(null,786.95,650.98,833.67,768.34);toilet(null,850.76,650.98,877.34,702.63,'-v');vanity(null,923.68,714.03,957.48,767.96,'+u');
+towelRail(null,958.24,522.61,958.24,772.9,1,11.39,134.45,168.63);rollHolder(null,871.65,646.8,957.86,646.8,1,6.46,15.19);bathMat(null,873.55,733.02,907.73,755.81);downlight(873.55,683.64);downlight(919.12,744.41);
+function laundry(f,u1,v1,u2,v2,fc){const {g,w,d}=fit(f,u1,v1,u2,v2,fc);blob(f,u1,v1,u2,v2,0.35,4);lb(g,0,0,0,w,2.2,d,mat.lacq,0.01);[0.48,1.15].forEach(h=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.02,32),mat.steel);r.rotation.x=Math.PI/2;r.position.set(-w/2+0.32,h,d/2+0.01);g.add(r);const gl=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,0.03,32),mat.blackGloss);gl.rotation.x=Math.PI/2;gl.position.set(-w/2+0.32,h,d/2+0.015);g.add(gl);lb(g,-w/2+0.32,h+0.27,d/2+0.003,0.5,0.06,0.006,mat.dark)});lb(g,w/2-0.16,0,d/2+0.002,0.004,2.2,0.004,mat.dark);lb(g,w/2-0.08,0.9,d/2+0.01,0.012,0.3,0.012,mat.handle)}
+laundry(null,873.55,532.48,915.32,571.6,'+v');box(null,873.55,581.1,880.38,641.87,0.3,1.3,mat.white,false,false);downlight(911.53,592.49);
+toilet(null,831.77,872.03,877.34,897.09,'-u');vanity(null,894.44,910.77,922.92,931.28,'+v');rollHolder(null,823.41,851.52,823.41,933.55,-1,5.7,56.97);downlight(881.14,892.54);
+wardrobe(FM,1.14,11.39,40.64,125.33,'+u',mat.lacq);wardrobe(FM,125.33,1.14,217.25,40.64,'+v',mat.lacq);wardrobe(FM,1.14,146.22,94.95,185.72,'-v',mat.lacq);flush(110.14,94.95,FM);
+box(FB,6.46,0.76,99.51,52.41,0,0.035,mat.white,true);{const sg=seg(FB,6.46,52.41,56.97,52.41);slab(sg,0,sg.L,0,0.01,0.035,1.95,mat.glass,false,true)}
+{const g=at(FB,94.95,26.59);lcy(g,0,2.3,0,0.012,0.4,mat.steel);lcy(g,0,2.28,0,0.13,0.015,mat.steel)}
+vanity(FB,1.9,67.6,34.94,105.59,'-u');toilet(FB,0.76,128.37,46.34,149.26,'-u');towelRail(FB,102.93,-7.6,102.93,179.27,1,6.84,127.23,148.12,FM2.towelG);rollHolder(FB,-9.5,179.27,106.34,179.27,-1,6.46,62.67);bathMat(FB,41.78,110.14,75.96,125.33);downlight(53.17,83.56,FB);downlight(53.17,26.59,FB);
+bedReal(FB,1.9,246.87,133.31,352.08,'-u',mat.duvet,mat.terra);nightstand(FB,1.9,227.88,28.49,244.97,'+u');nightstand(FB,1.9,353.98,28.49,371.07,'+u');tableLamp(FB,15.19,236.24,0.545);tableLamp(FB,15.19,362.71,0.545);
+wardrobe(FB,1.9,181.55,99.51,218.39,'+v',mat.walnut);box(FB,125.33,366.51,186.1,387.78,0,0.75,mat.walnut,true);
+art(FB,-9.5,406.39,-9.5,-15.19,1,18.99,94.95,144.33,1.4,0.7,0,['#f1ebe0','#9fae92','#c98d6b','#e2c27a']);box(FB,56.97,265.86,113.94,334.23,0.001,0.01,M(0xffffff,{map:T.rug2}),false,false);flush(98.75,288.65,FB,0.25);downlight(151.92,56.97,FB);
+box(FS,1.9,30.38,26.59,189.9,0,1.9,mat.steel,true);flush(45.96,98.75,FS,0.15);
+{const sg=seg(FB,-162.56,-159.14,-162.56,-15.19);[[9.5,67.6],[77.86,135.97]].forEach(([a,b])=>{slab(sg,a,b,-(11.39/2+0.01/S),0.02,0,2.2,mat.steel,false);slab(sg,(a+b)/2-0.2,(a+b)/2+0.2,-(11.39/2+0.02/S),0.005,0,2.2,mat.dark,false)})}
+downlight(-94.95,-113.94,FB);downlight(-37.98,-56.97,FB);
+cyl(null,744.41,586.8,0.29,0,1.7,M(0xf2f2f0,{roughness:.4}));cyl(null,744.41,586.8,0.3,1.7,0.05,mat.steel);
+box(null,816.58,533.62,864.05,558.31,0,0.72,M(0xe9e9e6,{roughness:.5}),true);box(null,816.58,577.3,864.05,601.99,0,0.72,M(0xe9e9e6,{roughness:.5}),true);
+box(null,872.03,1038.76,911.53,1077.88,0,2.3,mat.cab,true);box(null,911.53,1041.42,912.29,1074.84,1.2,0.012,mat.dark,false,false);box(null,911.53,1070.28,913.05,1072.56,0.9,0.9,mat.handle,false,false);
+box(null,872.03,1078.64,911.53,1202.08,0.1,0.78,mat.cab,true);box(null,872.03,1078.64,911.53,1202.08,0,0.1,mat.dark,false,false);box(null,870.51,1078.64,913.43,1203.21,0.88,0.04,mat.stoneTop);
+box(null,911.53,1104.85,912.29,1105.61,0.12,0.72,mat.dark,false,false);
+box(null,911.53,1135.23,912.29,1135.99,0.12,0.72,mat.dark,false,false);
+box(null,911.53,1165.61,912.29,1166.37,0.12,0.72,mat.dark,false,false);
+box(null,911.53,1078.64,913.05,1202.08,0.8,0.02,mat.handle,false,false);
+box(null,878.1,1093.83,906.97,1124.22,0.921,0.006,mat.blackGloss);box(null,911.53,1095.73,912.67,1122.32,0.2,0.55,mat.blackGloss,false,false);
+box(null,879.24,1156.5,905.83,1183.09,0.905,0.02,mat.steel);cyl(null,875.07,1169.79,0.015,0.92,0.32,mat.steel);
+box(null,872.03,1129.91,892.54,1202.08,1.47,0.8,mat.cab);for(const y of [1154.6,1179.29])box(null,892.54,y-0.3,893.3,y+0.3,1.47,0.8,mat.dark,false,false);
+{const hoodM=M(0x9ea3a6,{metalness:.3,roughness:.5});box(null,872.03,1097.63,886.84,1120.42,1.62,0.95,hoodM);box(null,872.03,1093.83,894.44,1124.22,1.55,0.08,hoodM)}
+cyl(null,888.74,1135.61,0.08,0.92,0.2,mat.steel,0.09);box(null,877.34,1139.41,900.13,1150.8,0.92,0.02,mat.oakSolid);cyl(null,892.54,1109.02,0.12,0.925,0.1,mat.dark,0.12);
+{const g=at(null,884.94,1143.21);lcy(g,0.0,0.92,0.0,0.055,0.15,FM2.ceramD)}
+box(null,972.29,1071.04,1031.54,1173.59,0,0.88,mat.cabWood,true);box(null,969.64,1068.38,1034.2,1176.25,0.88,0.05,mat.stoneTop);
+[1093.83,1122.32,1150.8].forEach(y=>barStool(null,1052.05,y));[1093.83,1122.32,1150.8].forEach(y=>pendant(1001.92,y,null,0.85,'cone'));
+cyl(null,1001.92,1101.43,0.11,0.93,0.06,mat.white);[[998.88,1101.43],[1005.72,1104.47],[1002.68,1097.63]].forEach(p=>ball(null,...p,1.02,0.035,mat.mustard));
+[[890.64,1063.45],[890.64,1139.41],[890.64,1188.78],[949.51,1082.44],[949.51,1169.79]].forEach(p=>downlight(...p));
+tableReal(null,1086.24,972.29,1204.73,1034.96,'+v');
+diningChair(null,1110.92,964.7,'+v');diningChair(null,1110.92,1042.56,'-v');
+diningChair(null,1145.48,964.7,'+v');diningChair(null,1145.48,1042.56,'-v');
+diningChair(null,1180.05,964.7,'+v');diningChair(null,1180.05,1042.56,'-v');
+{const g=at(null,1145.48,1003.44);vase(g,0,0.75,0,0.3,FM2.ceram);vase(g,0.22,0.75,0.05,0.16,FM2.ceramD);books(g,-0.3,0.75,0,2,0.3,true)}linear(1095.73,1195.24,1003.44,0.85);
+art(null,1010.28,845.44,1237.4,845.44,1,6.46,91.15,178.51,1.3,1.0,1,['#ece3d3','#c47c55','#2f4a5a','#d8b46a']);
+tvUnit(null,1298.93,889.12,1405.27,910.77,'+v');tv(null,1237.4,885.7,1472.87,885.7,1,6.46,114.7,1.45,1.05);
+box(null,1260.94,972.29,1456.54,1143.21,0.001,0.012,M(0xffffff,{map:T.rug}),false,false);
+sofaPiece(null,1253.35,1086.24,1405.27,1143.21,'-v','R',2);sofaPiece(null,1405.27,987.49,1462.24,1143.21,'-u','L',2);
+[[1276.14,1137.51,mat.mustard,0.2],[1314.12,1138.65,mat.sage,-0.1],[1352.1,1137.51,mat.terra,0.15]].forEach(([x,y,m,r])=>cushion(at(null,x,y,'-v'),0,0.47,0,0.42,m,r));
+[[1456.54,1025.47,mat.navy,0.1],[1456.54,1055.85,FM2.towelG,-0.15]].forEach(([x,y,m,r])=>cushion(at(null,x,y,'-u'),0,0.47,0,0.42,m,r));
+coffeeTable(null,1302.72,1010.28,1371.09,1059.65);plantReal(null,1447.81,908.49,1.25,'tall');
+{const p=W(1242.71,1135.61);cyl(null,1242.71,1135.61,0.15,0,0.03,mat.dark);cyl(null,1242.71,1135.61,0.012,0.03,1.5,mat.dark);const sh=add(new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.22,0.28,24,1,true),mat.shade),false);sh.position.set(p[0],1.6,p[1])}
+[[1291.33,949.51],[1405.27,949.51],[1291.33,1120.42],[1405.27,1120.42],[1139.41,1120.42],[1139.41,919.12]].forEach(p=>downlight(...p));
+[[816.58,812.78],[911.53,812.78],[1006.48,812.78],[1101.43,812.78],[843.16,972.29],[835.57,1017.87]].forEach(p=>downlight(...p));
+art(null,1010.28,845.44,1237.4,845.44,-1,6.46,53.17,113.94,1.25,0.7,2,['#eee6d8','#c8b79c','#8e7b62','#e0a66d']);
+{const sg=seg(null,823.41,933.55,941.15,933.55);slab(sg,15.19,53.17,(5.7/2+0.02/S),0.02,0.8,1.5,mat.mirror,false)}
+sofaPiece(null,1025.47,1230.56,1169.79,1291.33,'+v','both',3,M(0x9a948a,{bumpMap:T.weave,bumpScale:.004,roughness:1}));
+cyl(null,1097.63,1352.1,0.36,0.72,0.04,mat.oakSolid);cyl(null,1097.63,1352.1,0.04,0,0.72,mat.dark);diningChair(null,1059.65,1352.1,'+u',mat.outdoor);diningChair(null,1135.61,1352.1,'-u',mat.outdoor);
+plantReal(null,886.84,1409.83,1,'bush');plantReal(null,1428.06,1409.83,1,'bush');
+[[1101.43,1219.17],[1329.31,1219.17]].forEach(([x,y])=>{const w=W(x,y);const m=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.2,0.08),mat.lamp);m.position.set(w[0],2.1,w[1]+0.16);scene.add(m)});
+acUnit(null,1472.87,522.61,1472.87,1216.89,1,15.95,474.75);acUnit(null,958.24,522.61,958.24,772.9,-1,11.39,182.31);acUnit(null,1151.56,522.61,1151.56,845.44,-1,6.46,243.07);acUnit(FB,205.47,398.03,-18.99,398.03,1,17.09,113.94);acUnit(FM,-6.46,200.54,-6.46,-26.59,1,13.29,125.33);
+[[987.49,808.98],[1329.31,1025.47],[1057.75,645.66],[1253.35,645.66],[P(FB,94.95,284.85)],[P(FM,110.14,93.43)]].forEach(q=>{const pt=q[0],w=W(pt[0],pt[1]);const m=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.06,0.035,24),M(0xf8f8f6,{roughness:.4}));m.position.set(w[0],H-0.018,w[1]);scene.add(m);ceilings.push(m)});
+warmLight(1348.3,1044.46,0.5);
+warmLight(987.49,1120.42,0.45);
+warmLight(1145.48,1003.44,0.4);
+warmLight(1025.47,808.98,0.3);
+warmLight(1057.75,645.66,0.25);
+warmLight(1253.35,664.65,0.3);
+warmLight(873.55,710.23,0.2);
+warmLight(1405.27,626.67,0.2);
+warmLight(843.16,987.49,0.25);
+warmLight(1139.41,1310.32,0.3);
+warmLight(911.53,592.49,0.15);
+warmLight(881.14,892.54,0.15);
+warmLight(...P(FB,94.95,288.65),0.3);
+warmLight(...P(FM,110.14,93.43),0.3);
+warmLight(...P(FB,49.37,87.35),0.2);
+warmLight(...P(FB,-75.96,-87.35),0.2);
 
 // ---------- outside: sky + Petah Tikva at street level 43 m below ----------
 const skyU={top:{value:new THREE.Color(0x6f9fd0)},hor:{value:new THREE.Color(0xdfe8ee)},sd:{value:new THREE.Vector3(0,1,0)},glow:{value:new THREE.Color(0xffffff)}};let streetL=null;const taG=new THREE.Group();scene.add(taG);
@@ -636,24 +618,24 @@ const skyU={top:{value:new THREE.Color(0x6f9fd0)},hor:{value:new THREE.Color(0xd
 const R=(n,h,poly,sp,lk)=>({n,h,poly,sp,lk});
 const rect=(x1,y1,x2,y2)=>[[x1,y1],[x2,y1],[x2,y2],[x1,y2]];
 const rooms=[
- R('Bedroom 3 bathroom','חדר רחצה',rectP(FB,0,0,145,200),P(FB,100,140),P(FB,30,60)),
- R('Bedroom 3','חדר שינה 3',rectP(FB,0,0,210,440),P(FB,170,330),P(FB,40,345)),
- R('Bedroom 1 · safe room','ממ"ד',rectP(FM,0,0,250,220),P(FM,200,150),P(FM,70,80)),
- R('Storage room','מחסן',rectP(FS,0,0,128,200),P(FS,64,130),P(FS,64,30)),
- R('Building lobby','לובי',[mamBL,mamBR,[612,712],[568,869.8],masTL,stTR,stTL],[470,730],[595,820]),
- R('Bedroom 2','חדר שינה 2',rect(790,350,985,628),[900,570],[830,420]),
- R('Master bedroom','חדר שינה הורים',[[985,350],[1190,350],[1190,605],[1305,605],[1305,751],[1069,751],[1069,630],[985,630]],[1150,680],[1020,470]),
- R('Master bathroom','חדר רחצה הורים',rect(1190,350,1305,605),[1225,410],[1265,575]),
- R('Laundry room','חדר כביסה',rect(540,350,710,470),[565,415],[690,430]),
- R('Laundry vestibule','',rect(710,350,790,470),[750,440],[750,370]),
- R('Family bathroom','חדר רחצה',[[600,470],[790,470],[790,618],[580,618]],[720,575],[640,520]),
- R('Utility room','חדר שירות',rect(612,702,758,780),[675,745],[735,770]),
- R('Sun terrace','מרפסת שמש',rect(655,1090,1290,1325),[740,1210],[1000,1210]),
- R('Living room','סלון',rect(1070,630,1305,1090),[1088,885],[1250,1040]),
- R('Dining','פינת אוכל',rect(840,700,1070,835),[880,760],[1030,750]),
- R('Entrance','כניסה',rect(560,780,680,909),[630,845],[900,930]),
- R('Kitchen','מטבח',rect(597,835,1070,1090),[860,980],[700,980]),
- R('Hallway','מסדרון',rect(520,350,1305,1090),[800,660],[1000,660])
+ R('Master bathroom','רחצה הורים',rect(1359.69,530.96,1464.14,729.22),[1382.48,546.92],[1435.65,721.62]),
+ R('Master bedroom','חדר שינה 4 · הורים',[[1154.6,530.96],[1355.9,530.96],[1355.9,733.02],[1464.14,733.02],[1464.14,882.28],[1237.4,882.28],[1237.4,842.4],[1154.6,842.4]],[1321.71,812.78],[1196.38,645.66]),
+ R('Bedroom 2','חדר שינה 2',rect(964.7,530.96,1148.9,772.9),[1112.82,717.83],[1006.48,592.49]),
+ R('Bathroom','רחצה כללי',rect(786.19,650.22,959,769.1),[938.11,753.91],[801.38,668.45]),
+ R('Laundry room','שירות',rect(871.65,530.96,951.41,645.66),[934.31,546.92],[881.14,641.87]),
+ R('Guest toilet','שירותים',rect(826.07,854.56,938.11,930.52),[926.72,865.95],[831.77,922.92]),
+ R('Bathroom 5','רחצה 5',rectP(FB,0,0,99.51,175.85),P(FB,87.35,163.32),P(FB,15.19,15.19)),
+ R('Bedroom 5','חדר שינה 5',rectP(FB,0,-2.28,188.76,389.68),P(FB,163.32,212.69),P(FB,37.98,303.84)),
+ R('Bedroom 1 · safe room','ממ"ד · חדר שינה 1',rectP(FM,0,0,219.15,186.86),P(FM,205.09,170.91),P(FM,37.98,30.38)),
+ R('Storage room','מחסן',rectP(FS,0,0,91.91,203.19),P(FS,72.16,191.8),P(FS,22.79,26.59)),
+ R('Building lobby','לובי',[P(FB,-162.56,-151.92),P(FB,73.68,-151.92),P(FB,73.68,-15.19),P(FB,-162.56,-15.19)],P(FB,-94.95,-87.35),P(FB,73.68,-60.77)),
+ R('Service balcony','מסתור כביסה ומזגנים',[[725.04,529.82],[865.95,529.82],[865.95,635.03],[786.19,635.03],[698.84,606.17]],[854.56,539.32],[714.03,607.68]),
+ R('Corridor','מסדרון',rect(782.39,776.7,1151.56,842.4),[873.55,808.98],[1139.41,808.98]),
+ R('Entrance','כניסה',[[807.08,883.42],[823.41,933.55],[868.61,933.55],[868.61,1036.48],P(FB,197.12,-2.28),P(FB,73.68,-2.28),P(FB,73.68,-159.14)],[831.77,972.29],[1025.47,911.53]),
+ R('Kitchen','מטבח',rect(868.61,1025.47,1063.45,1204.73),[1025.47,1055.85],[892.54,1124.22]),
+ R('Living & dining','חדר דיור',rect(868.61,845.44,1472.87,1204.73),[1101.43,1120.42],[1386.28,949.51]),
+ R('Sun terrace','מרפסת שמש',rect(871.65,1228.66,1443.25,1426.16),[949.51,1310.32],[1253.35,1329.31]),
+ R('Hallway','מסדרון',rect(683.64,522.61,1472.87,1216.89),[873.55,808.98],[1139.41,808.98])
 ];
 const inPoly=(x,y,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){if(((p[i][1]>y)!==(p[j][1]>y))&&(x<(p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0]))c=!c}return c};
 const roomAt=(X,Z)=>{const x=X/S+CX,y=Z/S+CY;return rooms.find(r=>inPoly(x,y,r.poly))};
@@ -742,7 +724,7 @@ let mode='over',lastMode='walk';
 const st={yaw:0,pitch:0,pos:new THREE.Vector3(),head:0,ph:0,amp:0,camD:2.6,orb:{th:-0.5,ph:0.9,r:20,t:new THREE.Vector3(0,-0.5,0)}};
 const keys={},joy={x:0,y:0},$=id=>document.getElementById(id),roomEl=$('room');
 function setRoomLabel(r){roomEl.innerHTML='';const b=document.createElement('b'),s=document.createElement('span');
-  if(mode==='over'){b.textContent='Overview · 14th floor';s.textContent='Drag to rotate · tap a floor to step in'}
+  if(mode==='over'){b.textContent='Overview · 17th floor';s.textContent='Drag to rotate · tap a floor to step in'}
   else{b.textContent=r?r.n:'Outside';s.textContent=r&&r.h?r.h:''}roomEl.append(b,s)}
 function setMode(m){const prev=mode;mode=m;if(m!=='over')lastMode=m;
   $('bOver').classList.toggle('on',m==='over');$('bWalk').classList.toggle('on',m==='walk');$('bFollow').classList.toggle('on',m==='follow');
