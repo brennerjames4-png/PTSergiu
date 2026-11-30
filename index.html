@@ -288,7 +288,7 @@ box(null,860.25,1216.89,1481.23,1439.45,-0.6,0.55,M(0xe4ded4),false,false);
 wall(null,868.61,522.61,1472.87,522.61,[[164.45,242.31,'win',{curt:1}],[323.97,403.73,'win',{curt:1}]],15.95);
 wall(null,1472.87,522.61,1472.87,1216.89,[[31.9,71.78,'win',{sill:1.5,top:2.2}],[147.74,200.92,'win',{sill:1.2,top:2.2}],[259.79,312.96,'win',{curt:1}],[372.59,425,'win',{curt:1}],[520.71,598.95,'win',{sill:0.45,top:2.45,curt:1}]],15.95);
 wall(null,1472.87,1216.89,816.58,1216.89,[[41.02,251.81,'slide'],[466.4,544.26,'win',{sill:0.95}]],15.95);
-wall(null,868.61,522.61,868.61,641.87,[],6.46);
+wall(null,868.61,522.61,868.61,641.87,[[15.95,110.9,'win',{sill:0.95,top:2.2}]],6.46);
 wall(null,782.39,641.87,871.65,641.87,[],15.19);
 wall(null,871.65,646.8,957.86,646.8,[[20.89,72.16,'door',{s:-1,h:'b'}]],6.46);
 wall(null,782.39,641.87,782.39,776.7,[],7.6);
@@ -511,7 +511,8 @@ towelRail(null,1355.9,522.61,1355.9,782.39,-1,7.6,60.77,94.95);rollHolder(null,1
 tub(null,786.95,650.98,833.67,768.34);toilet(null,850.76,650.98,877.34,702.63,'-v');vanity(null,923.68,714.03,957.48,767.96,'+u');
 towelRail(null,958.24,522.61,958.24,772.9,1,11.39,134.45,168.63);rollHolder(null,871.65,646.8,957.86,646.8,1,6.46,15.19);bathMat(null,873.55,733.02,907.73,755.81);downlight(873.55,683.64);downlight(919.12,744.41);
 function laundry(f,u1,v1,u2,v2,fc){const {g,w,d}=fit(f,u1,v1,u2,v2,fc);blob(f,u1,v1,u2,v2,0.35,4);lb(g,0,0,0,w,2.2,d,mat.lacq,0.01);[0.48,1.15].forEach(h=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.02,32),mat.steel);r.rotation.x=Math.PI/2;r.position.set(-w/2+0.32,h,d/2+0.01);g.add(r);const gl=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,0.03,32),mat.blackGloss);gl.rotation.x=Math.PI/2;gl.position.set(-w/2+0.32,h,d/2+0.015);g.add(gl);lb(g,-w/2+0.32,h+0.27,d/2+0.003,0.5,0.06,0.006,mat.dark)});lb(g,w/2-0.16,0,d/2+0.002,0.004,2.2,0.004,mat.dark);lb(g,w/2-0.08,0.9,d/2+0.01,0.012,0.3,0.012,mat.handle)}
-laundry(null,873.55,532.48,915.32,571.6,'+v');box(null,873.55,581.1,880.38,641.87,0.3,1.3,mat.white,false,false);downlight(911.53,592.49);
+laundry(null,912.29,531.72,951.41,571.22,'-u');box(null,872.41,592.49,878.1,626.67,0.35,0.45,mat.white,false,false);downlight(911.53,592.49);
+{[2200,2218,2236,2254,2272].forEach(x=>{const a=W(x*0.3798026315789474,1415*0.3798026315789474),b=W(x*0.3798026315789474,1650*0.3798026315789474);const L=Math.hypot(b[0]-a[0],b[1]-a[1]);const m=new THREE.Mesh(new THREE.CylinderGeometry(0.004,0.004,L,6),mat.steel);m.rotation.x=Math.PI/2;m.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);m.position.set((a[0]+b[0])/2,2.2,(a[1]+b[1])/2);scene.add(m)});}box(null,833.67,535.52,865.19,538.56,2.18,0.03,mat.steel,false,false);box(null,833.67,625.53,865.19,628.57,2.18,0.03,mat.steel,false,false);
 toilet(null,831.77,872.03,877.34,897.09,'-u');vanity(null,894.44,910.77,922.92,931.28,'+v');rollHolder(null,823.41,851.52,823.41,933.55,-1,5.7,56.97);downlight(881.14,892.54);
 wardrobe(FM,1.14,11.39,40.64,125.33,'+u',mat.lacq);wardrobe(FM,125.33,1.14,217.25,40.64,'+v',mat.lacq);wardrobe(FM,1.14,146.22,94.95,185.72,'-v',mat.lacq);flush(110.14,94.95,FM);
 box(FB,6.46,0.76,99.51,52.41,0,0.035,mat.white,true);{const sg=seg(FB,6.46,52.41,56.97,52.41);slab(sg,0,sg.L,0,0.01,0.035,1.95,mat.glass,false,true)}
@@ -524,7 +525,7 @@ box(FS,1.9,30.38,26.59,189.9,0,1.9,mat.steel,true);flush(45.96,98.75,FS,0.15);
 {const sg=seg(FB,-162.56,-159.14,-162.56,-15.19);[[9.5,67.6],[77.86,135.97]].forEach(([a,b])=>{slab(sg,a,b,-(11.39/2+0.01/S),0.02,0,2.2,mat.steel,false);slab(sg,(a+b)/2-0.2,(a+b)/2+0.2,-(11.39/2+0.02/S),0.005,0,2.2,mat.dark,false)})}
 downlight(-94.95,-113.94,FB);downlight(-37.98,-56.97,FB);
 cyl(null,744.41,586.8,0.29,0,1.7,M(0xf2f2f0,{roughness:.4}));cyl(null,744.41,586.8,0.3,1.7,0.05,mat.steel);
-box(null,816.58,533.62,864.05,558.31,0,0.72,M(0xe9e9e6,{roughness:.5}),true);box(null,816.58,577.3,864.05,601.99,0,0.72,M(0xe9e9e6,{roughness:.5}),true);
+box(null,780.49,604.65,827.97,629.33,0,0.72,M(0xe9e9e6,{roughness:.5}),true);box(null,780.49,604.65,827.97,629.33,0.95,0.72,M(0xe9e9e6,{roughness:.5}),true);
 box(null,872.03,1038.76,911.53,1077.88,0,2.3,mat.cab,true);box(null,911.53,1041.42,912.29,1074.84,1.2,0.012,mat.dark,false,false);box(null,911.53,1070.28,913.05,1072.56,0.9,0.9,mat.handle,false,false);
 box(null,872.03,1078.64,911.53,1202.08,0.1,0.78,mat.cab,true);box(null,872.03,1078.64,911.53,1202.08,0,0.1,mat.dark,false,false);box(null,870.51,1078.64,913.43,1203.21,0.88,0.04,mat.stoneTop);
 box(null,911.53,1104.85,912.29,1105.61,0.12,0.72,mat.dark,false,false);
